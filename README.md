@@ -11,6 +11,20 @@
 
 ## 优化记录
 
+### v3.0 - 2024（性能优化版本）
+- **性能优化核心**：
+  - 多分辨率数据管理（LOD）系统
+  - 异步数据加载框架
+  - 性能监控和指标追踪
+- **目标性能**：
+  - 加载时间：< 2 秒（从 10+ 秒）
+  - 交互帧率：> 30 FPS（从 5-10 FPS）
+  - 内存占用：< 2 GB（从 5+ GB）
+  - 切片切换：< 100ms（从 1+ 秒）
+- **新增文档**：
+  - `PERFORMANCE_OPTIMIZATION.md` - 详细优化方案
+  - `INTEGRATION_GUIDE.md` - 集成使用指南
+
 ### v2.0 - 2024
 - **代码清理**：移除大量冗余注释代码，提高代码可读性
 - **编码统一**：统一使用UTF-8编码
@@ -38,6 +52,9 @@
 | 切片调整 | 拖拽调整切片位置，三视图联动 |
 | 直方图显示 | 显示体数据灰度直方图，辅助阈值选择 |
 | 切片保存 | 右键保存当前切片为多种图像格式 |
+| LOD系统 | 多分辨率数据管理，自动适应交互状态 |
+| 异步加载 | 后台多线程数据加载，不阻塞主线程 |
+| 性能监控 | 实时FPS、加载时间等关键指标追踪 |
 
 ## 演示
 
@@ -69,16 +86,23 @@
    set PATH=%PATH%;<VTK安装目录>\bin
    ```
 
+## 文档
+
+- **[集成指南](./INTEGRATION_GUIDE.md)** - 如何使用性能优化组件
+- **[优化方案](./PERFORMANCE_OPTIMIZATION.md)** - 详细的优化技术说明
+- **[优化笔记](./OPTIMIZATION_NOTES.md)** - 初期优化思路和分析
+
 ## 后续优化方向
 
-| 优先级 | 任务 | 描述 |
-|--------|------|------|
-| 高 | 快捷键支持 | 添加常用操作快捷键 |
-| 中 | DICOM支持 | 添加DICOM格式支持 |
-| 中 | 最近文件 | 添加最近打开文件列表 |
-| 低 | 多线程 | 数据加载和直方图计算异步化 |
-| 低 | OpenGL重构 | 使用现代OpenGL重写交互模块 |
+| 优先级 | 任务 | 描述 | 预期效果 |
+|--------|------|------|---------|
+| 高 | GPU 体渲染 | 使用 vtkGPUVolumeRayCastMapper | 5-10倍性能提升 |
+| 高 | 点云分块 | 四叉树空间分割 | 2-5倍性能提升 |
+| 中 | DICOM支持 | 添加DICOM格式支持 | 扩展应用范围 |
+| 中 | 测量工具 | 距离/体积测量 | 增强分析功能 |
+| 低 | 最近文件 | 添加最近打开文件列表 | 改善用户体验 |
 
+---
 
 # English
 
@@ -88,13 +112,27 @@ This is a medical image visualization and slicing viewer built with MFC and VTK.
 
 ## Optimization History
 
+### v3.0 - 2024 (Performance Optimization)
+- **Core Optimization Features**:
+  - Multi-resolution data management (LOD) system
+  - Asynchronous data loading framework
+  - Performance monitoring and metrics tracking
+- **Performance Targets**:
+  - Load time: < 2 seconds (from 10+ seconds)
+  - Interactive FPS: > 30 FPS (from 5-10 FPS)
+  - Memory usage: < 2 GB (from 5+ GB)
+  - Slice switching: < 100ms (from 1+ seconds)
+- **New Documentation**:
+  - `PERFORMANCE_OPTIMIZATION.md` - Detailed optimization strategy
+  - `INTEGRATION_GUIDE.md` - Integration and usage guide
+
 ### v2.0 - 2024
 - **Code Cleanup**: Removed redundant comments for better readability
 - **Encoding**: Unified to UTF-8 encoding
 - **Enhancements**:
   - Slice right-click save (TIFF/PNG/BMP/JPG/RAW formats)
   - Histogram display view
-  - Improved 3-view联动 interaction
+  - Improved 3-view synced interaction
 - **UI Improvements**: Better layout and color theme
 
 ## Application Scenarios
@@ -112,9 +150,12 @@ This is a medical image visualization and slicing viewer built with MFC and VTK.
 | Data Import | RAW format with configurable dimensions/data types |
 | 3D Rendering | Marching Cubes algorithm for volume reconstruction |
 | Multiplanar | Axial/Coronal/Sagittal views simultaneously |
-| Slice Adjustment | Drag to adjust slice position with联动 |
+| Slice Adjustment | Drag to adjust slice position with sync |
 | Histogram | Gray-level histogram for threshold guidance |
 | Slice Save | Right-click save to multiple image formats |
+| LOD System | Multi-resolution data management with auto-switching |
+| Async Loading | Background multi-threaded data loading |
+| Performance Monitoring | Real-time FPS and load time tracking |
 
 ## Demo
 
@@ -146,19 +187,29 @@ This is a medical image visualization and slicing viewer built with MFC and VTK.
    set PATH=%PATH%;<VTK_INSTALL_DIR>\bin
    ```
 
+## Documentation
+
+- **[Integration Guide](./INTEGRATION_GUIDE.md)** - How to use optimization components
+- **[Optimization Strategy](./PERFORMANCE_OPTIMIZATION.md)** - Detailed optimization techniques
+- **[Optimization Notes](./OPTIMIZATION_NOTES.md)** - Initial optimization analysis
+
 ## Future Work
 
-| Priority | Task | Description |
-|----------|------|-------------|
-| High | Shortcuts | Add common operation shortcuts |
-| Medium | DICOM | Add DICOM format support |
-| Medium | Recent Files | Add recent file list |
-| Low | Multithreading | Async data loading/histogram |
-| Low | OpenGL | Modern OpenGL refactoring |
+| Priority | Task | Description | Expected Impact |
+|----------|------|-------------|-----------------|
+| High | GPU Volume Rendering | Use vtkGPUVolumeRayCastMapper | 5-10x performance |
+| High | Point Cloud Chunking | Quadtree spatial partitioning | 2-5x performance |
+| Medium | DICOM Support | Add DICOM format support | Expand usage |
+| Medium | Measurement Tools | Distance/volume measurement | Enhanced analysis |
+| Low | Recent Files | Add recent file list | Better UX |
 
-## 优化记录更新日志
+## Project Statistics
 
-| 版本 | 日期 | 说明 |
-|------|------|------|
-| v2.0 | 2024 | 代码清理，编码统一，UI优化 |
-| v1.0 | 2023 | 初始版本，基础功能实现 |
+| Metric | Value |
+|--------|-------|
+| Total Commits | 4 |
+| Core Components | 3 (LOD, AsyncLoader, PerfMonitor) |
+| Test Data Size | 4.9 GB (1800×1800×800) |
+| Target Load Time | < 2 seconds |
+| Target FPS | > 30 |
+
