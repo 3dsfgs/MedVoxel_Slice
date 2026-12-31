@@ -1,5 +1,5 @@
 
-// MFCApplication1Dlg.h: Í·ÎÄ¼ş
+// MFCApplication1Dlg.h: å¤´æ–‡ä»¶
 //
 
 #pragma once
@@ -10,7 +10,7 @@
 using std::map;
 using std::vector;
 
-// ÔÚÍ·ÎÄ¼şÖĞÌí¼Ó°´Å¥ÃÀ»¯Àà
+// åœ¨å¤´æ–‡ä»¶ä¸­æ·»åŠ æŒ‰é’®ç¾åŒ–ç±»
 class CColorButton : public CButton
 {
 public:
@@ -22,18 +22,18 @@ protected:
 	afx_msg void DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct);
 
 private:
-	COLORREF m_faceColor = RGB(70, 130, 180);  // Ä¬ÈÏ¸ÖÀ¶É«
-	COLORREF m_textColor = RGB(255, 255, 255);  // Ä¬ÈÏ°×É«
+	COLORREF m_faceColor = RGB(70, 130, 180);  // é»˜è®¤é’¢è“è‰²
+	COLORREF m_textColor = RGB(255, 255, 255);  // é»˜è®¤ç™½è‰²
 };
 
-// CMFCApplication1Dlg ¶Ô»°¿ò
+// CMFCApplication1Dlg å¯¹è¯æ¡†
 class CMFCApplication1Dlg : public CDialogEx
 {
-// ¹¹Ôì
+// æ„é€ 
 public:
-	CMFCApplication1Dlg(CWnd* pParent = nullptr);	// ±ê×¼¹¹Ôìº¯Êı
+	CMFCApplication1Dlg(CWnd* pParent = nullptr);	// æ ‡å‡†æ„é€ å‡½æ•°
 	~CMFCApplication1Dlg();
-// ¶Ô»°¿òÊı¾İ
+// å¯¹è¯æ¡†æ•°æ®
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_MFCAPPLICATION1_DIALOG };
 #endif
@@ -42,12 +42,12 @@ private:
 	HistogramView m_histogramView;
 	//VtkView m_previewView;
 	CRect m_rect;
-	map<int, vector<double>> tar;				//´æ´¢ËùÓĞ¿Ø¼ş±ÈÀıĞÅÏ¢    key = ¿Ø¼şID  value = ¿Ø¼ş±ÈÀı
-	map<int, vector<double>>::iterator key;		//µü´úÆ÷²éÕÒ½á¹û
-	map<int, vector<double>>::iterator end;		//´æ´¢ÈİÆ÷µÄ×îºóÒ»¸öÔªËØ
+	map<int, vector<double>> tar;				//å­˜å‚¨æ‰€æœ‰æ§ä»¶æ¯”ä¾‹ä¿¡æ¯    key = æ§ä»¶ID  value = æ§ä»¶æ¯”ä¾‹
+	map<int, vector<double>>::iterator key;		//è¿­ä»£å™¨æŸ¥æ‰¾ç»“æœ
+	map<int, vector<double>>::iterator end;		//å­˜å‚¨å®¹å™¨çš„æœ€åä¸€ä¸ªå…ƒç´ 
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);	// DDX/DDV Ö§³Ö
+	virtual void DoDataExchange(CDataExchange* pDX);	// DDX/DDV æ”¯æŒ
 	afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
 	void UpdateIsoValueDisplay(double value);
 	void OnBnClickedBtnOpen();
@@ -57,11 +57,11 @@ protected:
 	//virtual void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
 
 
-// ÊµÏÖ
+// å®ç°
 protected:
 	HICON m_hIcon;
 
-	// Éú³ÉµÄÏûÏ¢Ó³Éäº¯Êı
+	// ç”Ÿæˆçš„æ¶ˆæ¯æ˜ å°„å‡½æ•°
 	virtual BOOL OnInitDialog();
 	afx_msg void OnSysCommand(UINT nID, LPARAM lParam);
 	afx_msg void OnPaint();
@@ -127,7 +127,7 @@ public:
 //        doc.dimY = dimY;
 //        doc.dimZ = dimZ;
 //
-//        // ¼ÓÔØÊı¾İ
+//        // åŠ è½½æ•°æ®
 //        vtkSmartPointer<vtkImageReader> reader = vtkSmartPointer<vtkImageReader>::New();
 //        reader->SetFileName(CT2A(path));
 //        reader->SetFileDimensionality(3);

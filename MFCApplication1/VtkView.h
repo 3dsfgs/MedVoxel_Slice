@@ -114,7 +114,7 @@ private:
     int SliceOrientation; // 0: axial, 1: coronal, 2: sagittal
 };
 
-// ????³¹?????????
+// ????å½»?????????
 class vtkCustomInteractorStyle : public vtkInteractorStyleTrackballCamera
 {
 public:
@@ -123,20 +123,20 @@ public:
 
     vtkCustomInteractorStyle();
 
-    // ??§Õ??????
+    // ??Ğ´??????
     virtual void OnLeftButtonDown() override;
     virtual void OnLeftButtonUp() override;
     virtual void OnRightButtonDown() override;
     virtual void OnMouseMove() override;
 
-    // ???¨´?????VtkView
+    // ???Ã¹?????VtkView
     void SetVtkView(VtkView* view) { m_vtkView = view; }
 
 private:
     VtkView* m_vtkView = nullptr;
     int m_draggingPlane = -1; // ???????????????
     double m_startWorldPos[3]; // ?????????????????
-    int m_rightClickPosition[2]; // ÓÒ¼üµã»÷Î»ÖÃ
+    int m_rightClickPosition[2]; // å³é”®ç‚¹å‡»ä½ç½®
 };
 
 class VtkView : public CStatic
@@ -153,7 +153,7 @@ public:
     vtkNew<vtkWin32RenderWindowInteractor> iren; // ???????????????
     vtkSmartPointer<vtkImageData> m_imageData;
 
-    int m_selectedPlane = -1; // ?????§Ö???????? (-1???¦Ä???)
+    int m_selectedPlane = -1; // ?????Ğµ???????? (-1???Î´???)
     double m_dragStartWorldPos[3]; // ?????????????????
     vtkSmartPointer<vtkCellPicker> m_planePicker; // ???????
     vtkSmartPointer<vtkImageData> m_thresholdedData; // ????????????????
@@ -167,10 +167,10 @@ public:
     vtkSmartPointer<vtkImageMapToColors> m_colorMap[3];
     vtkSmartPointer<vtkImageActor> m_sliceActor[3];
     vtkSmartPointer<vtkLookupTable> m_colorTable;
-    double m_center[3]; // ???????¦Ë??
+    double m_center[3]; // ???????Î»??
     int m_imageDims[3]; // ??????
 
-    // 3D????§Ö???????
+    // 3D????Ğµ???????
     vtkSmartPointer<vtkPlaneSource> m_planeSource[3];
     vtkSmartPointer<vtkPolyDataMapper> m_planeMapper[3];
     vtkSmartPointer<vtkActor> m_planeActor[3];
@@ -179,13 +179,13 @@ public:
     vtkSmartPointer<vtkImageInteractionCallback> m_callback[3];
 
 
-    // ÏÔÊ¾ÇĞÆ¬±£´æ²Ëµ¥
+    // æ˜¾ç¤ºåˆ‡ç‰‡ä¿å­˜èœå•
     void ShowSliceSaveMenu(int x, int y, int sliceType);
-    // ¼ì²éµãÊÇ·ñÔÚÇĞÆ¬ÊÓÍ¼ÄÚ
+    // æ£€æŸ¥ç‚¹æ˜¯å¦åœ¨åˆ‡ç‰‡è§†å›¾å†…
     bool IsPointInSliceView(int x, int y);
-    // »ñÈ¡µ±Ç°ÇĞÆ¬ÀàĞÍ£¨¸ù¾İÎ»ÖÃ£©
+    // è·å–å½“å‰åˆ‡ç‰‡ç±»å‹ï¼ˆæ ¹æ®ä½ç½®ï¼‰
     int GetSliceTypeFromPosition(int x, int y);
-    // ÏÔÊ¾±£´æ¶Ô»°¿ò
+    // æ˜¾ç¤ºä¿å­˜å¯¹è¯æ¡†
     void ShowSaveDialog(LPCTSTR format, int sliceType = -1);
     void SaveCurrentSlice(int sliceType, LPCTSTR filePath, LPCTSTR format);
 public:
@@ -196,7 +196,7 @@ public:
     void SetIsoValue(double value);
     void GetScalarRange(double range[2]);
     void LoadRawFile(LPCTSTR filePath, int dimX, int dimY, int dimZ, int scalarType);
-    void UpdateSlicePosition(int updatedSlice); // ???????¦Ë??
+    void UpdateSlicePosition(int updatedSlice); // ???????Î»??
     //void SaveCurrentSlice(int sliceType, LPCTSTR filePath, LPCTSTR format);
     void SaveSliceAsRaw(vtkImageData* imageData, LPCTSTR filePath);
 
@@ -217,14 +217,14 @@ private:
     double m_currentIsoValue = 0;
     int m_currentSliceType = -1;
     vtkSmartPointer<vtkMarchingCubes> m_marchingCubes;
-    vtkSmartPointer<vtkCustomInteractorStyle> m_customStyle; // ????³¹???????
+    vtkSmartPointer<vtkCustomInteractorStyle> m_customStyle; // ????å½»???????
 
 protected:
     void PreSubclassWindow() override;
     void AddOrientationMarker(vtkRenderer* renderer);
     void AddViewTitle(vtkRenderer* renderer, const char* title);
     void SetupSlices(); // ??????????
-    void Create3DPlanes(); // ????3D????§Ö???????
+    void Create3DPlanes(); // ????3D????Ğµ???????
 
    
     afx_msg BOOL OnEraseBkgnd(CDC* pDC);
@@ -244,7 +244,7 @@ protected:
     afx_msg void OnSetFocus(CWnd* pOldWnd);
     afx_msg void OnKillFocus(CWnd* pNewWnd);
 
-    // ²Ëµ¥ÃüÁî´¦Àíº¯Êı
+    // èœå•å‘½ä»¤å¤„ç†å‡½æ•°
     afx_msg void OnSaveTif();
     afx_msg void OnSavePng();
     afx_msg void OnSaveBmp();
@@ -252,7 +252,7 @@ protected:
     afx_msg void OnSaveDcm();
     afx_msg void OnSaveRaw();
 
-    // ¸¨Öúº¯Êı
+    // è¾…åŠ©å‡½æ•°
     //void ShowSaveDialog(LPCTSTR format);
 
 

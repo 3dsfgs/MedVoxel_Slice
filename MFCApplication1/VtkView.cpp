@@ -13,7 +13,7 @@ void vtkCustomInteractorStyle::OnLeftButtonDown()
         return;
     }
 
-    // ??????¦Ë??
+    // ??????Î»??
     int* eventPos = this->GetInteractor()->GetEventPosition();
 
     // ???????????????????
@@ -28,7 +28,7 @@ void vtkCustomInteractorStyle::OnLeftButtonDown()
         if (pickedActor == m_vtkView->m_planeActor[i]) {
             m_draggingPlane = i;
 
-            // ???????¦Ë??
+            // ???????Î»??
             double* pos = picker->GetPickPosition();
             m_startWorldPos[0] = pos[0];
             m_startWorldPos[1] = pos[1];
@@ -38,7 +38,7 @@ void vtkCustomInteractorStyle::OnLeftButtonDown()
         }
     }
 
-    // ???????????—¨????????????????????
+    // ???????????æ£¬????????????????????
     vtkInteractorStyleTrackballCamera::OnLeftButtonDown();
 }
 
@@ -59,45 +59,45 @@ void vtkCustomInteractorStyle::OnRightButtonDown()
         return;
     }
 
-    //// »ñÈ¡ÊÂ¼şÎ»ÖÃ
+    //// è·å–äº‹ä»¶ä½ç½®
     int* eventPos = this->GetInteractor()->GetEventPosition();
 
-    //// ±£´æµã»÷Î»ÖÃ
+    //// ä¿å­˜ç‚¹å‡»ä½ç½®
     //m_rightClickPosition[0] = eventPos[0];
     //m_rightClickPosition[1] = eventPos[1];
     vtkRenderWindow* renWin = this->GetInteractor()->GetRenderWindow();
     int* renWinPos = renWin->GetPosition();
 
-    // ×ª»»ÎªÆÁÄ»×ø±ê
+    // è½¬æ¢ä¸ºå±å¹•åæ ‡
     int screenX = renWinPos[0] + eventPos[0];
     int screenY = renWinPos[1] + eventPos[1];
 
-    // Ê¹ÓÃÊ°È¡Æ÷¼ì²éÊÇ·ñÑ¡ÖĞÆ½Ãæ
+    // ä½¿ç”¨æ‹¾å–å™¨æ£€æŸ¥æ˜¯å¦é€‰ä¸­å¹³é¢
     vtkSmartPointer<vtkCellPicker> picker = vtkSmartPointer<vtkCellPicker>::New();
     picker->SetTolerance(0.001);
     picker->Pick(eventPos[0], eventPos[1], 0, m_vtkView->ren1);
 
     vtkActor* pickedActor = picker->GetActor();
 
-    //// ¼ì²éÊÇ·ñÑ¡ÖĞÇĞÆ¬Æ½Ãæ
+    //// æ£€æŸ¥æ˜¯å¦é€‰ä¸­åˆ‡ç‰‡å¹³é¢
     //for (int i = 0; i < 3; ++i) {
     //    if (pickedActor == m_vtkView->m_planeActor[i]) {
-    //        // Í¨ÖªVtkViewÏÔÊ¾±£´æ²Ëµ¥
+    //        // é€šçŸ¥VtkViewæ˜¾ç¤ºä¿å­˜èœå•
     //        //m_vtkView->ShowSliceSaveMenu(eventPos[0], eventPos[1], i);
     //        m_vtkView->ShowSliceSaveMenu(screenX, screenY, i);
     //        return; 
     //    }
     //}
 
-    // ¼ì²éÊÇ·ñÔÚÇĞÆ¬ÊÓÍ¼ÉÏ
+    // æ£€æŸ¥æ˜¯å¦åœ¨åˆ‡ç‰‡è§†å›¾ä¸Š
     if (m_vtkView->IsPointInSliceView(eventPos[0], eventPos[1])) {
-        // Í¨ÖªVtkViewÏÔÊ¾±£´æ²Ëµ¥
+        // é€šçŸ¥VtkViewæ˜¾ç¤ºä¿å­˜èœå•
         //m_vtkView->ShowSliceSaveMenu(screenX, screenY, -1);
         m_vtkView->ShowSliceSaveMenu(eventPos[0], eventPos[1], -1);
         return;
     }
     
-    // Èç¹ûÃ»ÓĞÑ¡ÖĞÆ½Ãæ»òÇĞÆ¬ÊÓÍ¼£¬Ôòµ÷ÓÃ»ùÀà´¦Àí£¨Ïà»ú²Ù×÷£©
+    // å¦‚æœæ²¡æœ‰é€‰ä¸­å¹³é¢æˆ–åˆ‡ç‰‡è§†å›¾ï¼Œåˆ™è°ƒç”¨åŸºç±»å¤„ç†ï¼ˆç›¸æœºæ“ä½œï¼‰
     vtkInteractorStyleTrackballCamera::OnRightButtonDown();
 }
 
@@ -112,34 +112,34 @@ void vtkCustomInteractorStyle::OnMouseMove()
         picker->Pick(eventPos[0], eventPos[1], 0, m_vtkView->ren1);
         double* currentWorldPos = picker->GetPickPosition();
 
-        // ????¦Ë??
+        // ????Î»??
         double delta[3] = {
             currentWorldPos[0] - m_startWorldPos[0],
             currentWorldPos[1] - m_startWorldPos[1],
             currentWorldPos[2] - m_startWorldPos[2]
         };
 
-        // ???????¦Ë??
+        // ???????Î»??
         double* bounds = m_vtkView->m_imageData->GetBounds();
         vtkPlaneSource* planeSource = m_vtkView->m_planeSource[m_draggingPlane];
         if (!planeSource) return;
         double* origin = planeSource->GetOrigin();
 
-        // ??????????????¦Ë??
+        // ??????????????Î»??
         double newPosition[3] = { origin[0], origin[1], origin[2] };
         switch (m_draggingPlane) {
-        case 0: // Axial (XY??—¨???Z)
+        case 0: // Axial (XY??æ£¬???Z)
             newPosition[2] += delta[2];
             break;
-        case 1: // Coronal (XZ??—¨???Y)
+        case 1: // Coronal (XZ??æ£¬???Y)
             newPosition[1] += delta[1];
             break;
-        case 2: // Sagittal (YZ??—¨???X)
+        case 2: // Sagittal (YZ??æ£¬???X)
             newPosition[0] += delta[0];
             break;
         }
 
-        // ??????¦Ë??
+        // ??????Î»??
         switch (m_draggingPlane) {
         case 0:
             planeSource->SetOrigin(bounds[0], bounds[2], newPosition[2]);
@@ -160,10 +160,10 @@ void vtkCustomInteractorStyle::OnMouseMove()
 
         planeSource->Update();
 
-        // ???????¦Ë??
+        // ???????Î»??
         m_vtkView->UpdateSlicePosition(m_draggingPlane);
 
-        // ???????¦Ë??
+        // ???????Î»??
         m_startWorldPos[0] = currentWorldPos[0];
         m_startWorldPos[1] = currentWorldPos[1];
         m_startWorldPos[2] = currentWorldPos[2];
@@ -173,7 +173,7 @@ void vtkCustomInteractorStyle::OnMouseMove()
         return;
     }
 
-    // ??????????????—¨????????????????????
+    // ??????????????æ£¬????????????????????
     vtkInteractorStyleTrackballCamera::OnMouseMove();
 }
 
@@ -183,10 +183,10 @@ bool VtkView::IsPointInSliceView(int x, int y)
     double normalizedX = static_cast<double>(x) / size[0];
     double normalizedY = static_cast<double>(y) / size[1];
 
-    // ¼ì²éÊÇ·ñÔÚÇĞÆ¬ÊÓÍ¼ÇøÓò
-    return (normalizedX < 0.5 && normalizedY < 0.5) ||   // ÖáÏòÇĞÆ¬ (ÓÒÉÏ)
-        (normalizedX < 0.5 && normalizedY >= 0.5) ||  // ¹Ú×´ÇĞÆ¬ (×óÏÂ)
-        (normalizedX >= 0.5 && normalizedY >= 0.5);   // Ê¸×´ÇĞÆ¬ (ÓÒÏÂ)
+    // æ£€æŸ¥æ˜¯å¦åœ¨åˆ‡ç‰‡è§†å›¾åŒºåŸŸ
+    return (normalizedX < 0.5 && normalizedY < 0.5) ||   // è½´å‘åˆ‡ç‰‡ (å³ä¸Š)
+        (normalizedX < 0.5 && normalizedY >= 0.5) ||  // å† çŠ¶åˆ‡ç‰‡ (å·¦ä¸‹)
+        (normalizedX >= 0.5 && normalizedY >= 0.5);   // çŸ¢çŠ¶åˆ‡ç‰‡ (å³ä¸‹)
 }
 
 int VtkView::GetSliceTypeFromPosition(int x, int y)
@@ -197,22 +197,22 @@ int VtkView::GetSliceTypeFromPosition(int x, int y)
 
     //if (normalizedX >= 0.5 && normalizedY < 0.5) {
     if (normalizedX < 0.5 && normalizedY < 0.5) {
-        return 0; // ÖáÏòÇĞÆ¬
+        return 0; // è½´å‘åˆ‡ç‰‡
     }
     else if (normalizedX < 0.5 && normalizedY >= 0.5) {
-        return 1; // ¹Ú×´ÇĞÆ¬
+        return 1; // å† çŠ¶åˆ‡ç‰‡
     }
     else if (normalizedX >= 0.5 && normalizedY >= 0.5) {
-        return 2; // Ê¸×´ÇĞÆ¬
+        return 2; // çŸ¢çŠ¶åˆ‡ç‰‡
     }
 
-    return -1; // ²»ÔÚÇĞÆ¬ÊÓÍ¼
+    return -1; // ä¸åœ¨åˆ‡ç‰‡è§†å›¾
 }
 
 void VtkView::ShowSliceSaveMenu(int x, int y, int sliceType)
 {
-    // Èç¹ûÖ¸¶¨ÁËÇĞÆ¬ÀàĞÍ£¬Ê¹ÓÃËü
-    // ·ñÔò¸ù¾İÎ»ÖÃÈ·¶¨ÇĞÆ¬ÀàĞÍ
+    // å¦‚æœæŒ‡å®šäº†åˆ‡ç‰‡ç±»å‹ï¼Œä½¿ç”¨å®ƒ
+    // å¦åˆ™æ ¹æ®ä½ç½®ç¡®å®šåˆ‡ç‰‡ç±»å‹
     if (sliceType < 0) {
         sliceType = GetSliceTypeFromPosition(x, y);
 
@@ -222,19 +222,19 @@ void VtkView::ShowSliceSaveMenu(int x, int y, int sliceType)
 
     m_currentSliceType = sliceType;
 
-    // ´´½¨²Ëµ¥
+    // åˆ›å»ºèœå•
     HMENU hMenu = CreatePopupMenu();
-    CMenu menuMain, menu1; //Ê×ÏÈ ¶¨ÒåCMenu¶ÔÏó
-    menu1.CreatePopupMenu();     //¶¯Ì¬´´½¨µ¯³öÊ½²Ëµ¥¶ÔÏó
+    CMenu menuMain, menu1; //é¦–å…ˆ å®šä¹‰CMenuå¯¹è±¡
+    menu1.CreatePopupMenu();     //åŠ¨æ€åˆ›å»ºå¼¹å‡ºå¼èœå•å¯¹è±¡
     //menu1.AppendMenu(MF_STRING, ID_SAVE_AS, _T("save as"));
-    // Ìí¼Ó²Ëµ¥Ïî
+    // æ·»åŠ èœå•é¡¹
     AppendMenu(hMenu, MF_STRING, ID_SAVE_TIF, _T("TIFF (.tif)"));
     AppendMenu(hMenu, MF_STRING, ID_SAVE_PNG, _T("PNG (.png)"));
     AppendMenu(hMenu, MF_STRING, ID_SAVE_BMP, _T("BMP (.bmp)"));
     AppendMenu(hMenu, MF_STRING, ID_SAVE_JPG, _T("JPEG (.jpg)"));
     AppendMenu(hMenu, MF_STRING, ID_SAVE_RAW, _T("RAW (.raw)"));
 
-    // menu1.AppendMenu(MF_STRING, ID_TEST2, " ²Ëµ¥Ïî2");
+    // menu1.AppendMenu(MF_STRING, ID_TEST2, " èœå•é¡¹2");
     menu1.AppendMenu(MF_BYPOSITION | MF_POPUP | MF_STRING,
         (UINT)hMenu, _T("save as"));
     //CPoint pt;
@@ -259,14 +259,14 @@ void VtkView::ShowSliceSaveMenu(int x, int y, int sliceType)
         point.x = 1075.0; point.y = 290.0; break;
     }
 
-    // ÏÔÊ¾²Ëµ¥
+    // æ˜¾ç¤ºèœå•
     int cmd = TrackPopupMenu(menu1,
         TPM_LEFTALIGN | TPM_RIGHTBUTTON | TPM_RETURNCMD,
         //x,y,
         point.x, point.y,
         0, m_hWnd, NULL);
 
-    // ´¦Àí²Ëµ¥Ñ¡Ôñ
+    // å¤„ç†èœå•é€‰æ‹©
     switch (cmd)
     {
         case ID_SAVE_TIF: OnSaveTif(); break;
@@ -275,21 +275,21 @@ void VtkView::ShowSliceSaveMenu(int x, int y, int sliceType)
         case ID_SAVE_JPG: OnSaveJpg(); break;
         case ID_SAVE_RAW: OnSaveRaw(); break;
     }
-    // Ïú»Ù²Ëµ¥
+    // é”€æ¯èœå•
     DestroyMenu(menu1);
 
-    // ¼ÓÔØ²Ëµ¥×ÊÔ´
+    // åŠ è½½èœå•èµ„æº
     //CMenu menu;
     //if (menu.LoadMenu(IDR_MENU1)) {
     //    CMenu* pPopup = menu.GetSubMenu(0);
     //    // SetMenu(&menu);
     //    if (pPopup)
     //    {
-    //        // ×ª»»×ø±êÎªÆÁÄ»×ø±ê
+    //        // è½¬æ¢åæ ‡ä¸ºå±å¹•åæ ‡
     //        CPoint point(x, y);
     //        ClientToScreen(&point);
 
-    //        // ÏÔÊ¾²Ëµ¥
+    //        // æ˜¾ç¤ºèœå•
     //        pPopup->TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON,
     //            point.x, point.y,
     //            AfxGetMainWnd());
@@ -297,7 +297,7 @@ void VtkView::ShowSliceSaveMenu(int x, int y, int sliceType)
     //}
 }
 
-// ²Ëµ¥ÃüÁî´¦Àíº¯Êı
+// èœå•å‘½ä»¤å¤„ç†å‡½æ•°
 void VtkView::OnSaveTif() { ShowSaveDialog(_T("tif")); }
 void VtkView::OnSavePng() { ShowSaveDialog(_T("png")); }
 void VtkView::OnSaveBmp() { ShowSaveDialog(_T("bmp")); }
@@ -312,11 +312,11 @@ void VtkView::ShowSaveDialog(LPCTSTR format, int sliceType)
     }
 
     if (sliceType < 0 || sliceType > 2) {
-        AfxMessageBox(_T("ÇëÏÈÔÚÇĞÆ¬ÊÓÍ¼ÉÏÓÒ¼üµã»÷Ñ¡ÔñÇĞÆ¬"));
+        AfxMessageBox(_T("è¯·å…ˆåœ¨åˆ‡ç‰‡è§†å›¾ä¸Šå³é”®ç‚¹å‡»é€‰æ‹©åˆ‡ç‰‡"));
         return;
     }
 
-    // »ñÈ¡µ±Ç°ÇĞÆ¬Ãû³Æ
+    // è·å–å½“å‰åˆ‡ç‰‡åç§°
     CString sliceName;
     switch (sliceType) {
     case 0: sliceName = _T("Axial"); break;
@@ -324,10 +324,10 @@ void VtkView::ShowSaveDialog(LPCTSTR format, int sliceType)
     case 2: sliceName = _T("Sagittal"); break;
     }
 
-    // ´´½¨ÎÄ¼ş¶Ô»°¿ò
+    // åˆ›å»ºæ–‡ä»¶å¯¹è¯æ¡†
     CString filter;
     CString defaultExt;
-    CString dialogTitle = sliceName + _T("ÇĞÆ¬±£´æ");
+    CString dialogTitle = sliceName + _T("åˆ‡ç‰‡ä¿å­˜");
 
     if (format == _T("tif")) {
         filter = _T("TIFF Files (*.tif)|*.tif|All Files (*.*)|*.*||");
@@ -354,11 +354,11 @@ void VtkView::ShowSaveDialog(LPCTSTR format, int sliceType)
         defaultExt = _T("raw");
     }
     else {
-        AfxMessageBox(_T("²»Ö§³ÖµÄ¸ñÊ½: ") + CString(format));
+        AfxMessageBox(_T("ä¸æ”¯æŒçš„æ ¼å¼: ") + CString(format));
         return;
     }
 
-    // Éú³ÉÄ¬ÈÏÎÄ¼şÃû
+    // ç”Ÿæˆé»˜è®¤æ–‡ä»¶å
     CTime currentTime = CTime::GetCurrentTime();
     CString defaultFileName;
     defaultFileName.Format(_T("%s_%s.%s"),
@@ -366,7 +366,7 @@ void VtkView::ShowSaveDialog(LPCTSTR format, int sliceType)
         currentTime.Format(_T("%Y%m%d_%H%M%S")),
         defaultExt);
 
-    // ´´½¨ÎÄ¼ş¶Ô»°¿ò
+    // åˆ›å»ºæ–‡ä»¶å¯¹è¯æ¡†
     CFileDialog dlg(FALSE, defaultExt, defaultFileName,
         OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT | OFN_NOCHANGEDIR,
         filter, this);
@@ -375,7 +375,7 @@ void VtkView::ShowSaveDialog(LPCTSTR format, int sliceType)
     if (dlg.DoModal() == IDOK) {
         CString filePath = dlg.GetPathName();
         SaveCurrentSlice(sliceType, filePath, format);
-        AfxMessageBox(_T("ÇĞÆ¬±£´æ³É¹¦: ") + filePath);
+        AfxMessageBox(_T("åˆ‡ç‰‡ä¿å­˜æˆåŠŸ: ") + filePath);
     }
 }
 
@@ -385,7 +385,7 @@ void VtkView::SaveCurrentSlice(int sliceType, LPCTSTR filePath, LPCTSTR format)
 
     vtkImageData* sliceData = m_sliceActor[sliceType]->GetInput();
     if (!sliceData) {
-        AfxMessageBox(_T("ÎŞ·¨»ñÈ¡ÇĞÆ¬Êı¾İ"));
+        AfxMessageBox(_T("æ— æ³•è·å–åˆ‡ç‰‡æ•°æ®"));
         return;
     }
 
@@ -393,11 +393,11 @@ void VtkView::SaveCurrentSlice(int sliceType, LPCTSTR filePath, LPCTSTR format)
     strFormat.MakeLower();
 
     if (strFormat == _T("raw")) {
-        // ÌØÊâ´¦Àí RAW ¸ñÊ½
+        // ç‰¹æ®Šå¤„ç† RAW æ ¼å¼
         SaveSliceAsRaw(sliceData, filePath);
     }
     else {
-        // ´´½¨¶ÔÓ¦µÄĞ´ÈëÆ÷
+        // åˆ›å»ºå¯¹åº”çš„å†™å…¥å™¨
         vtkSmartPointer<vtkImageWriter> writer;
 
         if (strFormat == _T("tif") || strFormat == _T("tiff")) {
@@ -414,24 +414,24 @@ void VtkView::SaveCurrentSlice(int sliceType, LPCTSTR filePath, LPCTSTR format)
         }
         //else if (strFormat == _T("dcm")) {
         //    writer = vtkSmartPointer<vtkDICOMWriter>::New();
-        //    // ÉèÖÃ DICOM ÔªÊı¾İ
+        //    // è®¾ç½® DICOM å…ƒæ•°æ®
         //    SetDicomMetadata(vtkDICOMWriter::SafeDownCast(writer));
         //}
         else {
-            AfxMessageBox(_T("²»Ö§³ÖµÄ¸ñÊ½: ") + strFormat);
+            AfxMessageBox(_T("ä¸æ”¯æŒçš„æ ¼å¼: ") + strFormat);
             return;
         }
 
-        // ÉèÖÃÎÄ¼şÃûºÍÊäÈëÊı¾İ
+        // è®¾ç½®æ–‡ä»¶åå’Œè¾“å…¥æ•°æ®
         writer->SetFileName(CT2A(filePath));
         writer->SetInputData(sliceData);
 
-        // Ö´ĞĞĞ´Èë
+        // æ‰§è¡Œå†™å…¥
         try {
             writer->Write();
         }
         catch (...) {
-            AfxMessageBox(_T("±£´æÇĞÆ¬Ê±³ö´í"));
+            AfxMessageBox(_T("ä¿å­˜åˆ‡ç‰‡æ—¶å‡ºé”™"));
         }
     }
 }
@@ -528,7 +528,7 @@ void vtkImageInteractionCallback::Execute(vtkObject*, unsigned long event, void*
             this->mapToColors->Update();
             this->Interactor->Render();
 
-            // ????3D????§Ö????¦Ë??????
+            // ????3D????Ğµ????Î»??????
             this->View->UpdateSlicePosition(this->SliceOrientation);
         }
     }
@@ -617,7 +617,7 @@ void VtkView::LoadRawFile(LPCTSTR filePath, int dimX, int dimY, int dimZ, int sc
     m_imageDims[1] = dimY;
     m_imageDims[2] = dimZ;
 
-    // ????????¦Ë??
+    // ????????Î»??
     double* bounds = m_imageData->GetBounds();
     m_center[0] = (bounds[0] + bounds[1]) / 2.0;
     m_center[1] = (bounds[2] + bounds[3]) / 2.0;
@@ -683,7 +683,7 @@ void VtkView::LoadRawFile(LPCTSTR filePath, int dimX, int dimY, int dimZ, int sc
     // ??????????
     SetupSlices();
 
-    // ????3D????§Ö???????
+    // ????3D????Ğµ???????
     Create3DPlanes();
 
     // ?????????????
@@ -806,7 +806,7 @@ void VtkView::SetupSlices()
     ren4->ResetCamera();
 }
 
-// ????3D????§Ö???????
+// ????3D????Ğµ???????
 void VtkView::Create3DPlanes()
 {
     double* bounds = m_imageData->GetBounds();
@@ -835,7 +835,7 @@ void VtkView::Create3DPlanes()
 
         m_planeActor[i] = vtkSmartPointer<vtkActor>::New();
         m_planeActor[i]->SetMapper(m_planeMapper[i]);
-        // ???¨°????????????
+        // ???Ã²????????????
         switch (i) {
         case 0: // Axial - ???
             m_planeActor[i]->GetProperty()->SetColor(0.0, 0.0, 1.0);
@@ -855,27 +855,27 @@ void VtkView::Create3DPlanes()
     }
 }
 
-// ???????¦Ë??
+// ???????Î»??
 //void VtkView::UpdateSlicePosition(int updatedSlice)
 //{
-//    // ???????¦Ë??
+//    // ???????Î»??
 //    vtkMatrix4x4* matrix = m_reslice[updatedSlice]->GetResliceAxes();
 //
-//    // ??????¦Ë??
+//    // ??????Î»??
 //    double position[3] = { 0, 0, 0 };
 //    switch (updatedSlice) {
-//    case 0: // Axial (Z¦Ë??)
+//    case 0: // Axial (ZÎ»??)
 //        position[2] = m_planeSource[0]->GetOrigin()[2];
 //        break;
-//    case 1: // Coronal (Y¦Ë??)
+//    case 1: // Coronal (YÎ»??)
 //        position[1] = m_planeSource[1]->GetOrigin()[1];
 //        break;
-//    case 2: // Sagittal (X¦Ë??)
+//    case 2: // Sagittal (XÎ»??)
 //        position[0] = m_planeSource[2]->GetOrigin()[0];
 //        break;
 //    }
 //
-//    // ???????¦Ë??
+//    // ???????Î»??
 //    matrix->SetElement(0, 3, position[0]);
 //    matrix->SetElement(1, 3, position[1]);
 //    matrix->SetElement(2, 3, position[2]);
@@ -883,12 +883,12 @@ void VtkView::Create3DPlanes()
 //    // ??????????
 //    m_colorMap[updatedSlice]->Update();
 //
-//    // ????????????§Ö????¦Ë??
+//    // ????????????Ğµ????Î»??
 //    for (int i = 0; i < 3; ++i) {
 //        if (i != updatedSlice) {
 //            vtkMatrix4x4* otherMatrix = m_reslice[i]->GetResliceAxes();
 //
-//            // ???????????????¦Ë??
+//            // ???????????????Î»??
 //            switch (i) {
 //            case 0: // Axial
 //                otherMatrix->SetElement(2, 3, position[2]);
@@ -911,7 +911,7 @@ void VtkView::Create3DPlanes()
 
 void VtkView::UpdateSlicePosition(int updatedSlice)
 {
-    // ??????¦Ë??
+    // ??????Î»??
     double position[3] = { 0, 0, 0 };
     switch (updatedSlice) {
     case 0: // Axial
@@ -925,11 +925,11 @@ void VtkView::UpdateSlicePosition(int updatedSlice)
         break;
     }
 
-    // ??????????¦Ë??
+    // ??????????Î»??
     for (int i = 0; i < 3; i++) {
         vtkMatrix4x4* matrix = m_reslice[i]->GetResliceAxes();
 
-        // ???????????????¦Ë??
+        // ???????????????Î»??
         if (i == 0) { // Axial
             matrix->SetElement(0, 3, m_center[0]);
             matrix->SetElement(1, 3, m_center[1]);
@@ -950,7 +950,7 @@ void VtkView::UpdateSlicePosition(int updatedSlice)
         m_colorMap[i]->Update();
     }
 
-    // ????3D????§Ö????¦Ë???????????????????
+    // ????3D????Ğµ????Î»???????????????????
     double* bounds = m_imageData->GetBounds();
 
     // ???????????
@@ -1000,21 +1000,21 @@ void VtkView::UpdateSlicePosition(int updatedSlice)
 //    //else if (strFormat == _T("dcm")) {
 //    //    writer = vtkSmartPointer<vtkDICOMWriter>::New();
 //
-//    //    // ÉèÖÃDICOMÔªÊı¾İ
+//    //    // è®¾ç½®DICOMå…ƒæ•°æ®
 //    //    vtkDICOMWriter* dicomWriter = vtkDICOMWriter::SafeDownCast(writer);
 //    //    if (dicomWriter) {
 //    //        vtkSmartPointer<vtkDICOMMetaData> metaData = vtkSmartPointer<vtkDICOMMetaData>::New();
 //
-//    //        // ÉèÖÃ»¼ÕßĞÅÏ¢
+//    //        // è®¾ç½®æ‚£è€…ä¿¡æ¯
 //    //        metaData->SetAttributeValue(DC::PatientName, "Anonymous");
 //    //        metaData->SetAttributeValue(DC::PatientID, "000000");
 //
-//    //        // ÉèÖÃÑĞ¾¿ĞÅÏ¢
+//    //        // è®¾ç½®ç ”ç©¶ä¿¡æ¯
 //    //        metaData->SetAttributeValue(DC::StudyDate, "20230722");
 //    //        metaData->SetAttributeValue(DC::StudyTime, "120000");
 //    //        metaData->SetAttributeValue(DC::StudyDescription, "Volume Slices");
 //
-//    //        // ÉèÖÃĞòÁĞĞÅÏ¢
+//    //        // è®¾ç½®åºåˆ—ä¿¡æ¯
 //    //        metaData->SetAttributeValue(DC::SeriesNumber, "1");
 //    //        metaData->SetAttributeValue(DC::SeriesDescription, "Slice Export");
 //
@@ -1022,7 +1022,7 @@ void VtkView::UpdateSlicePosition(int updatedSlice)
 //    //    }
 //    //}
 //    else if (strFormat == _T("raw")) {
-//        // RAW¸ñÊ½ĞèÒªÌØÊâ´¦Àí
+//        // RAWæ ¼å¼éœ€è¦ç‰¹æ®Šå¤„ç†
 //        SaveSliceAsRaw(sliceData, filePath);
 //        return;
 //    }
@@ -1042,27 +1042,27 @@ void VtkView::SaveSliceAsRaw(vtkImageData* imageData, LPCTSTR filePath)
 {
     if (!imageData) return;
 
-    // »ñÈ¡Í¼ÏñĞÅÏ¢
+    // è·å–å›¾åƒä¿¡æ¯
     int* dims = imageData->GetDimensions();
     int scalarType = imageData->GetScalarType();
     int numComponents = imageData->GetNumberOfScalarComponents();
 
-    // ¼ÆËãÊı¾İ´óĞ¡
+    // è®¡ç®—æ•°æ®å¤§å°
     vtkIdType numPixels = dims[0] * dims[1];
     vtkIdType bytesPerPixel = imageData->GetScalarSize() * numComponents;
     vtkIdType totalBytes = numPixels * bytesPerPixel;
 
-    // ´ò¿ªÎÄ¼ş²¢Ğ´ÈëÊı¾İ
+    // æ‰“å¼€æ–‡ä»¶å¹¶å†™å…¥æ•°æ®
     CFile file;
     if (file.Open(filePath, CFile::modeCreate | CFile::modeWrite)) {
-        // Ğ´ÈëÔ­Ê¼ÏñËØÊı¾İ
+        // å†™å…¥åŸå§‹åƒç´ æ•°æ®
         void* dataPtr = imageData->GetScalarPointer();
         file.Write(dataPtr, totalBytes);
         file.Close();
     }
 }
 
-// ????????§³?£
+// ????????Ğ¡?ä»¯
 void VtkView::OnSize(UINT nType, int cx, int cy)
 {
     CStatic::OnSize(nType, cx, cy);
@@ -1078,7 +1078,7 @@ void VtkView::OnSize(UINT nType, int cx, int cy)
 // ????????????PreSubclassWindow?????????????????
 void VtkView::CreateScene()
 {
-    // ??????§Ô???
+    // ??????Ğ³???
     ren1->RemoveAllViewProps();
     ren2->RemoveAllViewProps();
     ren3->RemoveAllViewProps();
@@ -1098,7 +1098,7 @@ void VtkView::CreateScene()
     //    image_data.SetDimensions(50, 50, 50)
     //    image_data.AllocateScalars(vtk.VTK_UNSIGNED_CHAR, 1)
 
-    //    # Ìî³äÌåËØÖµ
+    //    # å¡«å……ä½“ç´ å€¼
     //    for z in range(50) :
     //        for y in range(50) :
     //            for x in range(50) :
@@ -1108,7 +1108,7 @@ void VtkView::CreateScene()
 
     //m_imageData = reader->GetOutput();
 
-    // ?????????¦¶
+    // ?????????Î§
     double range[2];
     m_imageData->GetScalarRange(range);
 
@@ -1321,8 +1321,7 @@ void VtkView::PreSubclassWindow()
 // ???????????
 void VtkView::SetupViewLink()
 {
-    // ???????????£????????????
-    // vtkNew<vtkCallbackCommand> cameraCallback;
+    // ???????????ä»¯????????????
     vtkSmartPointer<vtkCallbackCommand> cameraCallback = vtkSmartPointer<vtkCallbackCommand>::New();
     cameraCallback->SetCallback([](vtkObject* caller, long unsigned int, void* clientData, void*) {
         vtkRenderer* mainRenderer = static_cast<vtkRenderer*>(caller);
@@ -1342,7 +1341,7 @@ void VtkView::CalculateHistogram(std::vector<int>& histogram, int bins)
 
     histogram.resize(bins, 0);
 
-    // ?????????¦¶
+    // ?????????Î§
     double range[2];
     m_imageData->GetScalarRange(range);
     double minVal = range[0];
@@ -1385,7 +1384,7 @@ void VtkView::OnLButtonDown(UINT nFlags, CPoint point)
     TRACE(_T("VtkView::OnLButtonDown called at (%d, %d)\n"), point.x, point.y);
     // ??????????????
     int* size = renWin->GetSize();
-    // ??????¦Ë????????????
+    // ??????Î»????????????
     double x = static_cast<double>(point.x) / size[0];
     double y = static_cast<double>(point.y) / size[1];
 
@@ -1428,7 +1427,7 @@ void VtkView::OnLButtonDown(UINT nFlags, CPoint point)
 
                 //}
 
-                // ??????¦Ë??
+                // ??????Î»??
                 double* pos = m_planePicker->GetPickPosition();
                 m_dragStartWorldPos[0] = pos[0];
                 m_dragStartWorldPos[1] = pos[1];
@@ -1491,25 +1490,25 @@ void VtkView::OnRButtonDown(UINT nFlags, CPoint point)
     //double x = static_cast<double>(point.x) / size[0];
     //double y = static_cast<double>(point.y) / size[1];
 
-    //// ¼ì²éµã»÷ÔÚÄÄ¸öÊÓÍ¼
+    //// æ£€æŸ¥ç‚¹å‡»åœ¨å“ªä¸ªè§†å›¾
     //if (x >= 0.5 && y < 0.5) {
-    //    currentRenderer = ren2; // ÖáÏòÇĞÆ¬
+    //    currentRenderer = ren2; // è½´å‘åˆ‡ç‰‡
     //    m_currentSliceView = 0;
     //}
     //else if (x < 0.5 && y >= 0.5) {
-    //    currentRenderer = ren3; // ¹Ú×´ÇĞÆ¬
+    //    currentRenderer = ren3; // å† çŠ¶åˆ‡ç‰‡
     //    m_currentSliceView = 1;
     //}
     //else if (x >= 0.5 && y >= 0.5) {
-    //    currentRenderer = ren4; // Ê¸×´ÇĞÆ¬
+    //    currentRenderer = ren4; // çŸ¢çŠ¶åˆ‡ç‰‡
     //    m_currentSliceView = 2;
     //}
     //else {
-    //    m_currentSliceView = -1; // ²»ÔÚÇĞÆ¬ÊÓÍ¼
+    //    m_currentSliceView = -1; // ä¸åœ¨åˆ‡ç‰‡è§†å›¾
     //}
 
     //if (m_currentSliceView >= 0) {
-    //    // µ¯³ö±£´æ²Ëµ¥
+    //    // å¼¹å‡ºä¿å­˜èœå•
     //    CMenu menu;
     //    menu.LoadMenu(IDR_MENU1);
     //    CMenu* pPopup = menu.GetSubMenu(0);
@@ -1563,18 +1562,18 @@ void VtkView::OnMouseMove(UINT nFlags, CPoint point)
 
     // ??????????
     if (m_selectedPlane >= 0) {
-        // ?????????¦Ë???????????
+        // ?????????Î»???????????
         m_planePicker->Pick(point.x, point.y, 0, ren1);
         double* currentWorldPos = m_planePicker->GetPickPosition();
 
-        // ????¦Ë??
+        // ????Î»??
         double delta[3] = {
             currentWorldPos[0] - m_dragStartWorldPos[0],
             currentWorldPos[1] - m_dragStartWorldPos[1],
             currentWorldPos[2] - m_dragStartWorldPos[2]
         };
 
-        // ???????¦Ë??
+        // ???????Î»??
         double* bounds = m_imageData->GetBounds();
         double newPosition[3] = {
             m_planeSource[m_selectedPlane]->GetOrigin()[0],
@@ -1582,20 +1581,20 @@ void VtkView::OnMouseMove(UINT nFlags, CPoint point)
             m_planeSource[m_selectedPlane]->GetOrigin()[2]
         };
 
-        // ??????????????¦Ë??
+        // ??????????????Î»??
         switch (m_selectedPlane) {
-        case 0: // Axial (XY??—¨???Z)
+        case 0: // Axial (XY??æ£¬???Z)
             newPosition[2] += delta[2];
             break;
-        case 1: // Coronal (XZ??—¨???Y)
+        case 1: // Coronal (XZ??æ£¬???Y)
             newPosition[1] += delta[1];
             break;
-        case 2: // Sagittal (YZ??—¨???X)
+        case 2: // Sagittal (YZ??æ£¬???X)
             newPosition[0] += delta[0];
             break;
         }
 
-        // ??????¦Ë??
+        // ??????Î»??
         switch (m_selectedPlane) {
         case 0:
             m_planeSource[0]->SetOrigin(bounds[0], bounds[2], newPosition[2]);
@@ -1616,10 +1615,10 @@ void VtkView::OnMouseMove(UINT nFlags, CPoint point)
 
         m_planeSource[m_selectedPlane]->Update();
 
-        // ???????¦Ë??
+        // ???????Î»??
         UpdateSlicePosition(m_selectedPlane);
 
-        // ???????¦Ë??
+        // ???????Î»??
         m_dragStartWorldPos[0] = currentWorldPos[0];
         m_dragStartWorldPos[1] = currentWorldPos[1];
         m_dragStartWorldPos[2] = currentWorldPos[2];
@@ -1679,14 +1678,14 @@ BOOL VtkView::PreTranslateMessage(MSG* pMsg)
 
 BOOL VtkView::OnCmdMsg(UINT nID, int nCode, void* pExtra, AFX_CMDHANDLERINFO* pHandlerInfo)
 {
-    // Ê×ÏÈ³¢ÊÔ´¦Àí²Ëµ¥ÃüÁî
+    // é¦–å…ˆå°è¯•å¤„ç†èœå•å‘½ä»¤
     if (nCode == CN_COMMAND &&
         (nID == ID_SAVE_TIF || nID == ID_SAVE_PNG || nID == ID_SAVE_BMP ||
             nID == ID_SAVE_JPG  || nID == ID_SAVE_RAW))
     {
         if (pHandlerInfo == NULL)
         {
-            // Â·ÓÉ²Ëµ¥ÃüÁî
+            // è·¯ç”±èœå•å‘½ä»¤
             switch (nID)
             {
             case ID_SAVE_TIF: OnSaveTif(); break;
@@ -1700,7 +1699,7 @@ BOOL VtkView::OnCmdMsg(UINT nID, int nCode, void* pExtra, AFX_CMDHANDLERINFO* pH
         }
     }
 
-    // ÆäËûÃüÁî½»¸ø»ùÀà´¦Àí
+    // å…¶ä»–å‘½ä»¤äº¤ç»™åŸºç±»å¤„ç†
     return CStatic::OnCmdMsg(nID, nCode, pExtra, pHandlerInfo);
 }
 
@@ -1745,11 +1744,11 @@ BOOL VtkView::OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message)
 //void VtkView::ShowSaveDialog(LPCTSTR format)
 //{
 //    if (m_currentSliceView < 0) {
-//        AfxMessageBox(_T("ÇëÏÈÔÚÇĞÆ¬ÊÓÍ¼ÉÏÓÒ¼üµã»÷Ñ¡ÔñÇĞÆ¬"));
+//        AfxMessageBox(_T("è¯·å…ˆåœ¨åˆ‡ç‰‡è§†å›¾ä¸Šå³é”®ç‚¹å‡»é€‰æ‹©åˆ‡ç‰‡"));
 //        return;
 //    }
 //
-//    // »ñÈ¡µ±Ç°ÇĞÆ¬Ãû³Æ
+//    // è·å–å½“å‰åˆ‡ç‰‡åç§°
 //    CString sliceName;
 //    switch (m_currentSliceView) {
 //    case 0: sliceName = _T("Axial"); break;
@@ -1757,10 +1756,10 @@ BOOL VtkView::OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message)
 //    case 2: sliceName = _T("Sagittal"); break;
 //    }
 //
-//    // ´´½¨ÎÄ¼ş¶Ô»°¿ò
+//    // åˆ›å»ºæ–‡ä»¶å¯¹è¯æ¡†
 //    CString filter;
 //    CString defaultExt;
-//    CString dialogTitle = sliceName + _T("ÇĞÆ¬±£´æ");
+//    CString dialogTitle = sliceName + _T("åˆ‡ç‰‡ä¿å­˜");
 //
 //    if (format == _T("tif")) {
 //        filter = _T("TIFF Files (*.tif)|*.tif|All Files (*.*)|*.*||");
@@ -1787,11 +1786,11 @@ BOOL VtkView::OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message)
 //        defaultExt = _T("raw");
 //    }
 //    else {
-//        AfxMessageBox(_T("²»Ö§³ÖµÄ¸ñÊ½: ") + CString(format));
+//        AfxMessageBox(_T("ä¸æ”¯æŒçš„æ ¼å¼: ") + CString(format));
 //        return;
 //    }
 //
-//    // Éú³ÉÄ¬ÈÏÎÄ¼şÃû
+//    // ç”Ÿæˆé»˜è®¤æ–‡ä»¶å
 //    CTime currentTime = CTime::GetCurrentTime();
 //    CString defaultFileName;
 //    defaultFileName.Format(_T("%s_%s.%s"),
@@ -1799,7 +1798,7 @@ BOOL VtkView::OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message)
 //        currentTime.Format(_T("%Y%m%d_%H%M%S")),
 //        defaultExt);
 //
-//    // ´´½¨ÎÄ¼ş¶Ô»°¿ò
+//    // åˆ›å»ºæ–‡ä»¶å¯¹è¯æ¡†
 //    CFileDialog dlg(FALSE, defaultExt, defaultFileName,
 //        OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT | OFN_NOCHANGEDIR,
 //        filter, this);
@@ -1808,7 +1807,7 @@ BOOL VtkView::OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message)
 //    if (dlg.DoModal() == IDOK) {
 //        CString filePath = dlg.GetPathName();
 //        SaveCurrentSlice(m_currentSliceView, filePath, format);
-//        AfxMessageBox(_T("ÇĞÆ¬±£´æ³É¹¦: ") + filePath);
+//        AfxMessageBox(_T("åˆ‡ç‰‡ä¿å­˜æˆåŠŸ: ") + filePath);
 //    }
 //}
 

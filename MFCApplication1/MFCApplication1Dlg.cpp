@@ -1,5 +1,5 @@
 
-// MFCApplication1Dlg.cpp: ÊµÏÖÎÄ¼ş
+// MFCApplication1Dlg.cpp: å®ç°æ–‡ä»¶
 //
 
 #include "pch.h"
@@ -14,27 +14,27 @@
 #endif
 
 
-// ÓÃÓÚÓ¦ÓÃ³ÌĞò¡°¹ØÓÚ¡±²Ëµ¥ÏîµÄ CAboutDlg ¶Ô»°¿ò
+// ç”¨äºåº”ç”¨ç¨‹åºâ€œå…³äºâ€èœå•é¡¹çš„ CAboutDlg å¯¹è¯æ¡†
 
 class CAboutDlg : public CDialogEx
 {
 public:
 	CAboutDlg();
 
-// ¶Ô»°¿òÊı¾İ
+// å¯¹è¯æ¡†æ•°æ®
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_ABOUTBOX };
 #endif
 
 	protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Ö§³Ö
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV æ”¯æŒ
 	afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
 	void UpdateIsoValueDisplay(double value);
 	void OnBnClickedBtnOpen();
 	void LoadFile(int index);
 	void OnLvnItemchangedFileList(NMHDR* pNMHDR, LRESULT* pResult);
 
-// ÊµÏÖ
+// å®ç°
 protected:
 	DECLARE_MESSAGE_MAP()
 };
@@ -52,7 +52,7 @@ BEGIN_MESSAGE_MAP(CAboutDlg, CDialogEx)
 END_MESSAGE_MAP()
 
 
-// CMFCApplication1Dlg ¶Ô»°¿ò
+// CMFCApplication1Dlg å¯¹è¯æ¡†
 
 
 
@@ -85,11 +85,11 @@ void CMFCApplication1Dlg::UpdateIsoValueDisplay(double value)
 	CString display;
 
 	if (value > 1000) {
-		// ¿ÆÑ§¼ÆÊı·¨ÏÔÊ¾´óÊıÖµ
+		// ç§‘å­¦è®¡æ•°æ³•æ˜¾ç¤ºå¤§æ•°å€¼
 		display.Format(_T("Isovalue: %.2e"), value);
 	}
 	else {
-		// ³£¹æÏÔÊ¾
+		// å¸¸è§„æ˜¾ç¤º
 		int precision = (value < 1) ? 3 : (value < 10) ? 2 : (value < 100) ? 1 : 0;
 		CString format;
 		format.Format(_T("%%.%df"), precision);
@@ -107,7 +107,7 @@ void CMFCApplication1Dlg::UpdateIsoValueDisplay(double value)
 //		OFN_ALLOWMULTISELECT | OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST,
 //		_T("RAW Files (*.raw)|*.raw||"), this);
 //
-//	// ÉèÖÃ»º³åÇø´óĞ¡ÒÔÖ§³Ö¶àÑ¡
+//	// è®¾ç½®ç¼“å†²åŒºå¤§å°ä»¥æ”¯æŒå¤šé€‰
 //	const DWORD MAX_FILES = 100;
 //	const DWORD BUFFER_SIZE = MAX_FILES * MAX_PATH + 1;
 //	CString fileNameBuffer;
@@ -122,11 +122,11 @@ void CMFCApplication1Dlg::UpdateIsoValueDisplay(double value)
 //		{
 //			CString filePath = dlg.GetNextPathName(pos);
 //
-//			// Ìí¼Óµ½ÎÄ¼şÁĞ±í
+//			// æ·»åŠ åˆ°æ–‡ä»¶åˆ—è¡¨
 //			FileInfo info;
 //			info.path = filePath;
 //
-//			// ½âÎöÎÄ¼şÃû»ñÈ¡³ß´çĞÅÏ¢£¨Ê¾Àı£ºaneurism_256x256x256_uint8.raw£©
+//			// è§£ææ–‡ä»¶åè·å–å°ºå¯¸ä¿¡æ¯ï¼ˆç¤ºä¾‹ï¼šaneurism_256x256x256_uint8.rawï¼‰
 //			CString fileName = PathFindFileName(filePath);
 //			int xPos = fileName.Find('_');
 //			int yPos = fileName.Find('x', xPos + 1);
@@ -164,13 +164,13 @@ void CMFCApplication1Dlg::UpdateIsoValueDisplay(double value)
 //			}
 //			else
 //			{
-//				// Ä¬ÈÏ³ß´ç
+//				// é»˜è®¤å°ºå¯¸
 //				info.dimX = info.dimY = info.dimZ = 255;
 //			}
 //
 //			m_files.Add(info);
 //
-//			// Ìí¼Óµ½ÁĞ±í¿Ø¼ş
+//			// æ·»åŠ åˆ°åˆ—è¡¨æ§ä»¶
 //			int index = m_fileList.GetItemCount();
 //			m_fileList.InsertItem(index, PathFindFileName(filePath));
 //
@@ -178,11 +178,11 @@ void CMFCApplication1Dlg::UpdateIsoValueDisplay(double value)
 //			size.Format(_T("%dx%dx%d"), info.dimX, info.dimY, info.dimZ);
 //			m_fileList.SetItemText(index, 1, size);
 //
-//			// ³õÊ¼·¶Î§ÉèÖÃÎªÎ´Öª
-//			m_fileList.SetItemText(index, 2, _T("¼ÆËãÖĞ..."));
+//			// åˆå§‹èŒƒå›´è®¾ç½®ä¸ºæœªçŸ¥
+//			m_fileList.SetItemText(index, 2, _T("è®¡ç®—ä¸­..."));
 //		}
 //
-//		// ¼ÓÔØµÚÒ»¸öÎÄ¼ş
+//		// åŠ è½½ç¬¬ä¸€ä¸ªæ–‡ä»¶
 //		if (m_files.GetSize() > 0)
 //		{
 //			m_currentFileIndex = 0;
@@ -201,39 +201,39 @@ void CMFCApplication1Dlg::UpdateIsoValueDisplay(double value)
 //
 //	FileInfo& info = m_files[index];
 //
-//	// ¼ÓÔØÎÄ¼şµ½VTKÊÓÍ¼
+//	// åŠ è½½æ–‡ä»¶åˆ°VTKè§†å›¾
 //	m_VtkView.EnableWindow(TRUE);
 //	m_VtkView.LoadRawFile(info.path, info.dimX, info.dimY, info.dimZ);
 //
-//	// »ñÈ¡Êµ¼ÊÊı¾İ·¶Î§
+//	// è·å–å®é™…æ•°æ®èŒƒå›´
 //	double range[2];
 //	m_VtkView.GetScalarRange(range);
 //	info.minVal = range[0];
 //	info.maxVal = range[1];
 //
-//	// ¸üĞÂÁĞ±íÏÔÊ¾
+//	// æ›´æ–°åˆ—è¡¨æ˜¾ç¤º
 //	CString rangeStr;
 //	rangeStr.Format(_T("%.1f - %.1f"), info.minVal, info.maxVal);
 //	m_fileList.SetItemText(index, 2, rangeStr);
 //
-//	// ¸üĞÂ»¬¶¯Ìõ·¶Î§
+//	// æ›´æ–°æ»‘åŠ¨æ¡èŒƒå›´
 //	m_sliderIso.SetRange(static_cast<int>(info.minVal), static_cast<int>(info.maxVal));
 //	m_sliderIso.SetPos(static_cast<int>((info.minVal + info.maxVal) / 2.0));
 //
-//	// ¸üĞÂ¾²Ì¬ÎÄ±¾
+//	// æ›´æ–°é™æ€æ–‡æœ¬
 //	CString strValue;
 //	strValue.Format(_T("Isovalue: %.1f"), (info.minVal + info.maxVal) / 2.0);
 //	SetDlgItemText(IDC_STATIC_ISO_VALUE, strValue);
 //
-//	// ÉèÖÃ³õÊ¼µÈÖµÃæ
+//	// è®¾ç½®åˆå§‹ç­‰å€¼é¢
 //	m_VtkView.SetIsoValue((info.minVal + info.maxVal) / 2.0);
 //}
 
 void CMFCApplication1Dlg::OnBnClickedBtnOpen()
 {
-	// ÏÔÊ¾²ÎÊıÉèÖÃ¶Ô»°¿ò
+	// æ˜¾ç¤ºå‚æ•°è®¾ç½®å¯¹è¯æ¡†
 	CFileParamsDialog paramDlg;
-	paramDlg.m_filePath = _T(""); // ³õÊ¼Îª¿Õ
+	paramDlg.m_filePath = _T(""); // åˆå§‹ä¸ºç©º
 
 	if (paramDlg.DoModal() == IDOK) {
 		CString filePath = paramDlg.m_filePath;
@@ -242,18 +242,18 @@ void CMFCApplication1Dlg::OnBnClickedBtnOpen()
 		int dimZ = paramDlg.m_dimZ;
 		CString dataType = paramDlg.m_dataType;
 
-		// Ìí¼Óµ½ÎÄ¼şÁĞ±í
+		// æ·»åŠ åˆ°æ–‡ä»¶åˆ—è¡¨
 		FileInfo info;
 		info.path = filePath;
 		info.dimX = dimX;
 		info.dimY = dimY;
 		info.dimZ = dimZ;
 
-		info.dataType = dataType; // ĞèÒªĞŞ¸ÄFileInfo½á¹¹ÌåÌí¼ÓdataType³ÉÔ±
+		info.dataType = dataType; // éœ€è¦ä¿®æ”¹FileInfoç»“æ„ä½“æ·»åŠ dataTypeæˆå‘˜
 
 		m_files.Add(info);
 
-		// Ìí¼Óµ½ÁĞ±í¿Ø¼ş
+		// æ·»åŠ åˆ°åˆ—è¡¨æ§ä»¶
 		int index = m_fileList.GetItemCount();
 		m_fileList.InsertItem(index, PathFindFileName(filePath));
 
@@ -265,10 +265,10 @@ void CMFCApplication1Dlg::OnBnClickedBtnOpen()
 		type.Format(_T("%s"), dataType);
 		m_fileList.SetItemText(index, 2, type);
 
-		// ³õÊ¼·¶Î§ÉèÖÃÎªÎ´Öª
-		m_fileList.SetItemText(index, 3, _T("¼ÆËãÖĞ..."));
+		// åˆå§‹èŒƒå›´è®¾ç½®ä¸ºæœªçŸ¥
+		m_fileList.SetItemText(index, 3, _T("è®¡ç®—ä¸­..."));
 
-		// ¼ÓÔØÎÄ¼ş
+		// åŠ è½½æ–‡ä»¶
 		m_currentFileIndex = index;
 		m_fileList.SetItemState(index, LVIS_SELECTED, LVIS_SELECTED);
 		LoadFile(m_currentFileIndex);
@@ -282,22 +282,22 @@ void CMFCApplication1Dlg::LoadFile(int index)
 
 	FileInfo info = m_files[index];
 
-	// ¸ù¾İÊı¾İÀàĞÍÉèÖÃ±êÁ¿ÀàĞÍ
+	// æ ¹æ®æ•°æ®ç±»å‹è®¾ç½®æ ‡é‡ç±»å‹
 	int scalarType = VTK_UNSIGNED_CHAR;
 	if (info.dataType == _T("uint16")) scalarType = VTK_UNSIGNED_SHORT;
 	else if (info.dataType == _T("uint32")) scalarType = VTK_UNSIGNED_INT;
 	else if (info.dataType == _T("float")) scalarType = VTK_FLOAT;
 
-	// ¼ÓÔØÎÄ¼ş
+	// åŠ è½½æ–‡ä»¶
 	m_VtkView.LoadRawFile(info.path, info.dimX, info.dimY, info.dimZ, scalarType);
 
-	// ¸üĞÂ»¬¶¯Ìõ·¶Î§
+	// æ›´æ–°æ»‘åŠ¨æ¡èŒƒå›´
 	double range[2];
 	m_VtkView.GetScalarRange(range);
 	m_sliderIso.SetRange(static_cast<int>(range[0]), static_cast<int>(range[1]));
 	m_sliderIso.SetPos(static_cast<int>((range[0] + range[1]) / 2));
 
-	// ¸üĞÂÎÄ¼şÁĞ±íÖĞµÄ·¶Î§ĞÅÏ¢
+	// æ›´æ–°æ–‡ä»¶åˆ—è¡¨ä¸­çš„èŒƒå›´ä¿¡æ¯
 	CString rangeStr;
 	rangeStr.Format(_T("%.0f-%.0f"), range[0], range[1]);
 	m_fileList.SetItemText(index, 3, rangeStr);
@@ -322,7 +322,7 @@ void CMFCApplication1Dlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScroll
 		int pos = m_sliderIso.GetPos();
 		double value = static_cast<double>(pos);
 
-		// ÉèÖÃµÈÖµÃæ
+		// è®¾ç½®ç­‰å€¼é¢
 		m_VtkView.SetIsoValue(value);
 
 
@@ -330,26 +330,26 @@ void CMFCApplication1Dlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScroll
 		//double minRange, maxRange;
 		//m_VtkView.GetScalarRange(&minRange, &maxRange);
 		//double isoValue = minRange + (maxRange - minRange) * pos / 100.0;
-		// ¸üĞÂÖ÷ÊÓÍ¼
+		// æ›´æ–°ä¸»è§†å›¾
 		//m_VtkView.SetIsoValue(isoValue);
 
-		// ¸üĞÂÔ¤ÀÀ´°¿Ú
+		// æ›´æ–°é¢„è§ˆçª—å£
 		//m_previewView.SetIsoValue(value);
-		// ¸üĞÂÖ±·½Í¼±ê¼Ç
+		// æ›´æ–°ç›´æ–¹å›¾æ ‡è®°
 		m_histogramView.SetIsoValue(value);
-		m_histogramView.Invalidate(); // ÖØ»æÖ±·½Í¼
+		m_histogramView.Invalidate(); // é‡ç»˜ç›´æ–¹å›¾
 
 		m_sliderIso.RedrawWindow();
 
 
 		UpdateIsoValueDisplay(value);
 
-		// ¸üĞÂÏÔÊ¾Öµ
+		// æ›´æ–°æ˜¾ç¤ºå€¼
 		//CString strValue;
 		//strValue.Format(_T("Isovalue: %.1f"), value);
 		//SetDlgItemText(IDC_STATIC_ISO_VALUE, strValue);
 
-		// ÓÅ»¯£º»¬¶¯½áÊøÊ±Ç¿ÖÆ¸ßÖÊÁ¿äÖÈ¾
+		// ä¼˜åŒ–ï¼šæ»‘åŠ¨ç»“æŸæ—¶å¼ºåˆ¶é«˜è´¨é‡æ¸²æŸ“
 		if (nSBCode == SB_ENDSCROLL)
 		{
 			m_VtkView.UpdateAllViews();
@@ -380,33 +380,33 @@ BEGIN_MESSAGE_MAP(CMFCApplication1Dlg, CDialogEx)
 END_MESSAGE_MAP()
 
 
-// CMFCApplication1Dlg ÏûÏ¢´¦Àí³ÌĞò
+// CMFCApplication1Dlg æ¶ˆæ¯å¤„ç†ç¨‹åº
 
 BOOL CMFCApplication1Dlg::OnInitDialog()
 {
 	CDialogEx::OnInitDialog();
-	// Ìí¼Ó×îĞ¡»¯ºÍ×î´ó»¯°´Å¥
+	// æ·»åŠ æœ€å°åŒ–å’Œæœ€å¤§åŒ–æŒ‰é’®
 	ModifyStyle(0, WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_SYSMENU);
-	SetIcon(m_hIcon, TRUE);     // ÉèÖÃ´óÍ¼±ê
-	SetIcon(m_hIcon, FALSE);    // ÉèÖÃĞ¡Í¼±ê
+	SetIcon(m_hIcon, TRUE);     // è®¾ç½®å¤§å›¾æ ‡
+	SetIcon(m_hIcon, FALSE);    // è®¾ç½®å°å›¾æ ‡
 	CRect rect;
 	SystemParametersInfo(SPI_GETWORKAREA, 0, &rect, 0);
 	SetWindowPos(NULL, 0, 0,
-		rect.Width() * 0.8,   // ³õÊ¼¿í¶ÈÎª¹¤×÷ÇøµÄ80%
-		rect.Height() * 0.8,  // ³õÊ¼¸ß¶ÈÎª¹¤×÷ÇøµÄ80%
+		rect.Width() * 0.8,   // åˆå§‹å®½åº¦ä¸ºå·¥ä½œåŒºçš„80%
+		rect.Height() * 0.8,  // åˆå§‹é«˜åº¦ä¸ºå·¥ä½œåŒºçš„80%
 		SWP_NOMOVE | SWP_NOZORDER);
 
-	//// Ç¿ÖÆÉèÖÃ½¹µãµ½ VTK ¿Ø¼ş
+	//// å¼ºåˆ¶è®¾ç½®ç„¦ç‚¹åˆ° VTK æ§ä»¶
 	//m_VtkView.SetFocus();
 
-	//// Ç¿ÖÆÖØ»æ
+	//// å¼ºåˆ¶é‡ç»˜
 	//m_VtkView.Invalidate();
 	//m_VtkView.UpdateWindow();
 
-		// ´´½¨²¢ÉèÖÃ×ÖÌå
-	m_font.CreatePointFont(105, _T("Segoe UI"));  // ÉÔ´óµÄÏÖ´ú×ÖÌå
+		// åˆ›å»ºå¹¶è®¾ç½®å­—ä½“
+	m_font.CreatePointFont(105, _T("Segoe UI"));  // ç¨å¤§çš„ç°ä»£å­—ä½“
 
-	// Ó¦ÓÃ×ÖÌåµ½ËùÓĞ¿Ø¼ş
+	// åº”ç”¨å­—ä½“åˆ°æ‰€æœ‰æ§ä»¶
 	CWnd* pChild = GetWindow(GW_CHILD);
 	while (pChild)
 	{
@@ -416,21 +416,21 @@ BOOL CMFCApplication1Dlg::OnInitDialog()
 
 
 	m_backBrush.CreateSolidBrush(RGB(0, 0, 0));
-	// ÉèÖÃ»¬¶¯ÌõÑÕÉ«
-	m_sliderChannelColor = RGB(80, 80, 80);   // »ÒÉ«Í¨µÀ
-	m_sliderThumbColor = RGB(70, 130, 180);   // À¶É«»¬¿é
+	// è®¾ç½®æ»‘åŠ¨æ¡é¢œè‰²
+	m_sliderChannelColor = RGB(80, 80, 80);   // ç°è‰²é€šé“
+	m_sliderThumbColor = RGB(70, 130, 180);   // è“è‰²æ»‘å—
 
-	// ³õÊ¼»¯»¬¶¯Ìõ
+	// åˆå§‹åŒ–æ»‘åŠ¨æ¡
 	double range[2];
 	m_VtkView.GetScalarRange(range);
 
-	// ÉèÖÃÖ±·½Í¼¿Ø¼şÎ»ÖÃ
+	// è®¾ç½®ç›´æ–¹å›¾æ§ä»¶ä½ç½®
 	CRect histRect;
 	GetDlgItem(IDC_VTK_PREVIEW)->GetWindowRect(&histRect);
 	ScreenToClient(&histRect);
 	m_histogramView.MoveWindow(histRect);
 
-	//m_previewView.SetPreviewMode(true); // ÉèÖÃÎªÔ¤ÀÀÄ£Ê½
+	//m_previewView.SetPreviewMode(true); // è®¾ç½®ä¸ºé¢„è§ˆæ¨¡å¼
 	m_histogramView.SetScalarRange(range[0], range[1]);
 	//m_previewView.LoadRawFile(_T("same_file_as_main.raw"), 256, 256, 256);
 
@@ -438,22 +438,22 @@ BOOL CMFCApplication1Dlg::OnInitDialog()
 	m_sliderIso.SetPos(static_cast<int>((range[0] + range[1]) / 2.0));
 
 
-	m_btnOpen.SetFaceColor(RGB(70, 130, 180));    // ¸ÖÀ¶É«
+	m_btnOpen.SetFaceColor(RGB(70, 130, 180));    // é’¢è“è‰²
 	m_btnOpen.SetTextColor(RGB(255, 255, 255));
 
-	m_btnToggle.SetFaceColor(RGB(70, 130, 180));  // ¸ÖÀ¶É«
+	m_btnToggle.SetFaceColor(RGB(70, 130, 180));  // é’¢è“è‰²
 	m_btnToggle.SetTextColor(RGB(255, 255, 255));
 	//CString defaultText = _T("Default Value");
 	//GetDlgItem(IDC_EDIT_TEXT)->SetWindowText(defaultText);
 
-	// ÏÔÊ¾µ±Ç°Öµ
+	// æ˜¾ç¤ºå½“å‰å€¼
 	CString strValue;
 	strValue.Format(_T("Isovalue: %.1f"), (range[0] + range[1]) / 2.0);
 	SetDlgItemText(IDC_STATIC_ISO_VALUE, strValue);
 	// GetDlgItem(IDC_STATIC_ISO_VALUE)->SetWindowText(strValue);
 	// std::cout<<"-----------" << (range[0] + range[1]) / 2.0 << std::endl;
 
-	// IDM_ABOUTBOX ±ØĞëÔÚÏµÍ³ÃüÁî·¶Î§ÄÚ¡£
+	// IDM_ABOUTBOX å¿…é¡»åœ¨ç³»ç»Ÿå‘½ä»¤èŒƒå›´å†…ã€‚
 	ASSERT((IDM_ABOUTBOX & 0xFFF0) == IDM_ABOUTBOX);
 	ASSERT(IDM_ABOUTBOX < 0xF000);
 
@@ -471,24 +471,24 @@ BOOL CMFCApplication1Dlg::OnInitDialog()
 		}
 	}
 
-	// ÉèÖÃ´Ë¶Ô»°¿òµÄÍ¼±ê¡£  µ±Ó¦ÓÃ³ÌĞòÖ÷´°¿Ú²»ÊÇ¶Ô»°¿òÊ±£¬¿ò¼Ü½«×Ô¶¯
-	//  Ö´ĞĞ´Ë²Ù×÷
-	SetIcon(m_hIcon, TRUE);			// ÉèÖÃ´óÍ¼±ê
-	SetIcon(m_hIcon, FALSE);		// ÉèÖÃĞ¡Í¼±ê
+	// è®¾ç½®æ­¤å¯¹è¯æ¡†çš„å›¾æ ‡ã€‚  å½“åº”ç”¨ç¨‹åºä¸»çª—å£ä¸æ˜¯å¯¹è¯æ¡†æ—¶ï¼Œæ¡†æ¶å°†è‡ªåŠ¨
+	//  æ‰§è¡Œæ­¤æ“ä½œ
+	SetIcon(m_hIcon, TRUE);			// è®¾ç½®å¤§å›¾æ ‡
+	SetIcon(m_hIcon, FALSE);		// è®¾ç½®å°å›¾æ ‡
 
-	// TODO: ÔÚ´ËÌí¼Ó¶îÍâµÄ³õÊ¼»¯´úÂë
-	m_fileList.InsertColumn(0, _T("ÎÄ¼şÃû"), LVCFMT_LEFT, 200);
-	m_fileList.InsertColumn(1, _T("³ß´ç"), LVCFMT_LEFT, 100);
-	m_fileList.InsertColumn(2, _T("·¶Î§"), LVCFMT_LEFT, 150);
+	// TODO: åœ¨æ­¤æ·»åŠ é¢å¤–çš„åˆå§‹åŒ–ä»£ç 
+	m_fileList.InsertColumn(0, _T("æ–‡ä»¶å"), LVCFMT_LEFT, 200);
+	m_fileList.InsertColumn(1, _T("å°ºå¯¸"), LVCFMT_LEFT, 100);
+	m_fileList.InsertColumn(2, _T("èŒƒå›´"), LVCFMT_LEFT, 150);
 	m_fileList.SetExtendedStyle(LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES);
 
-	// ´´½¨ºÚÉ«±³¾°Ë¢
+	// åˆ›å»ºé»‘è‰²èƒŒæ™¯åˆ·
 	// m_backBrush.CreateSolidBrush(RGB(0, 0, 0));
 
-	// ´´½¨ĞÂ×ÖÌå
-	m_font.CreatePointFont(100, _T("Segoe UI"));  // Ê¹ÓÃ¸üÏÖ´ú×ÖÌå
+	// åˆ›å»ºæ–°å­—ä½“
+	m_font.CreatePointFont(100, _T("Segoe UI"));  // ä½¿ç”¨æ›´ç°ä»£å­—ä½“
 
-	// Ó¦ÓÃĞÂ×ÖÌåµ½ËùÓĞ¿Ø¼ş
+	// åº”ç”¨æ–°å­—ä½“åˆ°æ‰€æœ‰æ§ä»¶
 	//CWnd* pChild = GetWindow(GW_CHILD);
 	while (pChild)
 	{
@@ -496,26 +496,26 @@ BOOL CMFCApplication1Dlg::OnInitDialog()
 		pChild = pChild->GetNextWindow();
 	}
 
-	// ÃÀ»¯ÎÄ¼şÁĞ±í
-	m_fileList.SetBkColor(RGB(30, 30, 30));       // Éî»Ò±³¾°
-	m_fileList.SetTextBkColor(RGB(30, 30, 30));   // Éî»Ò±³¾°
-	m_fileList.SetTextColor(RGB(255, 255, 255));  // °×É«ÎÄ±¾
+	// ç¾åŒ–æ–‡ä»¶åˆ—è¡¨
+	m_fileList.SetBkColor(RGB(30, 30, 30));       // æ·±ç°èƒŒæ™¯
+	m_fileList.SetTextBkColor(RGB(30, 30, 30));   // æ·±ç°èƒŒæ™¯
+	m_fileList.SetTextColor(RGB(255, 255, 255));  // ç™½è‰²æ–‡æœ¬
 
 
-	// ÃÀ»¯°´Å¥
-	//m_btnOpen.SetFaceColor(RGB(70, 130, 180));    // ¸ÖÀ¶É«
+	// ç¾åŒ–æŒ‰é’®
+	//m_btnOpen.SetFaceColor(RGB(70, 130, 180));    // é’¢è“è‰²
 	//m_btnOpen.SetTextColor(RGB(255, 255, 255));
 	//m_btnOpen.RedrawWindow();
 
-	//m_btnToggle.SetFaceColor(RGB(70, 130, 180));  // ¸ÖÀ¶É«
+	//m_btnToggle.SetFaceColor(RGB(70, 130, 180));  // é’¢è“è‰²
 	//m_btnToggle.SetTextColor(RGB(255, 255, 255));
 	//m_btnToggle.RedrawWindow();
 
-	// ÉèÖÃ»¬¶¯ÌõÑùÊ½
-	// m_sliderIso.SetChannelColor(RGB(80, 80, 80)); // »ÒÉ«Í¨µÀ
-	// m_sliderIso.SetThumbColor(RGB(70, 130, 180)); // À¶É«»¬¿é
+	// è®¾ç½®æ»‘åŠ¨æ¡æ ·å¼
+	// m_sliderIso.SetChannelColor(RGB(80, 80, 80)); // ç°è‰²é€šé“
+	// m_sliderIso.SetThumbColor(RGB(70, 130, 180)); // è“è‰²æ»‘å—
 
-	return TRUE;  // ³ı·Ç½«½¹µãÉèÖÃµ½¿Ø¼ş£¬·ñÔò·µ»Ø TRUE
+	return TRUE;  // é™¤éå°†ç„¦ç‚¹è®¾ç½®åˆ°æ§ä»¶ï¼Œå¦åˆ™è¿”å› TRUE
 }
 
 void CMFCApplication1Dlg::OnSysCommand(UINT nID, LPARAM lParam)
@@ -531,19 +531,19 @@ void CMFCApplication1Dlg::OnSysCommand(UINT nID, LPARAM lParam)
 	}
 }
 
-// Èç¹ûÏò¶Ô»°¿òÌí¼Ó×îĞ¡»¯°´Å¥£¬ÔòĞèÒªÏÂÃæµÄ´úÂë
-//  À´»æÖÆ¸ÃÍ¼±ê¡£  ¶ÔÓÚÊ¹ÓÃÎÄµµ/ÊÓÍ¼Ä£ĞÍµÄ MFC Ó¦ÓÃ³ÌĞò£¬
-//  Õâ½«ÓÉ¿ò¼Ü×Ô¶¯Íê³É¡£
+// å¦‚æœå‘å¯¹è¯æ¡†æ·»åŠ æœ€å°åŒ–æŒ‰é’®ï¼Œåˆ™éœ€è¦ä¸‹é¢çš„ä»£ç 
+//  æ¥ç»˜åˆ¶è¯¥å›¾æ ‡ã€‚  å¯¹äºä½¿ç”¨æ–‡æ¡£/è§†å›¾æ¨¡å‹çš„ MFC åº”ç”¨ç¨‹åºï¼Œ
+//  è¿™å°†ç”±æ¡†æ¶è‡ªåŠ¨å®Œæˆã€‚
 
 void CMFCApplication1Dlg::OnPaint()
 {
 	if (IsIconic())
 	{
-		CPaintDC dc(this); // ÓÃÓÚ»æÖÆµÄÉè±¸ÉÏÏÂÎÄ
+		CPaintDC dc(this); // ç”¨äºç»˜åˆ¶çš„è®¾å¤‡ä¸Šä¸‹æ–‡
 
 		SendMessage(WM_ICONERASEBKGND, reinterpret_cast<WPARAM>(dc.GetSafeHdc()), 0);
 
-		// Ê¹Í¼±êÔÚ¹¤×÷Çø¾ØĞÎÖĞ¾ÓÖĞ
+		// ä½¿å›¾æ ‡åœ¨å·¥ä½œåŒºçŸ©å½¢ä¸­å±…ä¸­
 		int cxIcon = GetSystemMetrics(SM_CXICON);
 		int cyIcon = GetSystemMetrics(SM_CYICON);
 		CRect rect;
@@ -551,7 +551,7 @@ void CMFCApplication1Dlg::OnPaint()
 		int x = (rect.Width() - cxIcon + 1) / 2;
 		int y = (rect.Height() - cyIcon + 1) / 2;
 
-		// »æÖÆÍ¼±ê
+		// ç»˜åˆ¶å›¾æ ‡
 		dc.DrawIcon(x, y, m_hIcon);
 	}
 	else
@@ -560,8 +560,8 @@ void CMFCApplication1Dlg::OnPaint()
 	}
 }
 
-//µ±ÓÃ»§ÍÏ¶¯×îĞ¡»¯´°¿ÚÊ±ÏµÍ³µ÷ÓÃ´Ëº¯ÊıÈ¡µÃ¹â±ê
-//ÏÔÊ¾¡£
+//å½“ç”¨æˆ·æ‹–åŠ¨æœ€å°åŒ–çª—å£æ—¶ç³»ç»Ÿè°ƒç”¨æ­¤å‡½æ•°å–å¾—å…‰æ ‡
+//æ˜¾ç¤ºã€‚
 HCURSOR CMFCApplication1Dlg::OnQueryDragIcon()
 {
 	return static_cast<HCURSOR>(m_hIcon);
@@ -575,35 +575,35 @@ void CMFCApplication1Dlg::OnNMCustomdrawSliderIso(NMHDR* pNMHDR, LRESULT* pResul
 
 	if (pNMCD->dwDrawStage == CDDS_PREPAINT)
 	{
-		*pResult = CDRF_NOTIFYITEMDRAW; // ÇëÇóÖğÏî»æÖÆÍ¨Öª
+		*pResult = CDRF_NOTIFYITEMDRAW; // è¯·æ±‚é€é¡¹ç»˜åˆ¶é€šçŸ¥
 	}
 	else if (pNMCD->dwDrawStage == CDDS_ITEMPREPAINT)
 	{
-		// »æÖÆÍ¨µÀ
+		// ç»˜åˆ¶é€šé“
 		if (pNMCD->dwItemSpec == TBCD_CHANNEL)
 		{
 			CDC* pDC = CDC::FromHandle(pNMCD->hdc);
 			CRect rc;
 			m_sliderIso.GetChannelRect(&rc);
 
-			// Ìî³äÍ¨µÀ
+			// å¡«å……é€šé“
 			CBrush brush(m_sliderChannelColor);
 			pDC->FillRect(&rc, &brush);
 
 			*pResult = CDRF_SKIPDEFAULT;
 		}
-		// »æÖÆ»¬¿é
+		// ç»˜åˆ¶æ»‘å—
 		else if (pNMCD->dwItemSpec == TBCD_THUMB)
 		{
 			CDC* pDC = CDC::FromHandle(pNMCD->hdc);
 			CRect rc;
 			m_sliderIso.GetThumbRect(&rc);
 
-			// Ìî³ä»¬¿é
+			// å¡«å……æ»‘å—
 			CBrush brush(m_sliderThumbColor);
 			pDC->FillRect(&rc, &brush);
 
-			// »æÖÆ»¬¿é±ß¿ò
+			// ç»˜åˆ¶æ»‘å—è¾¹æ¡†
 			pDC->Draw3dRect(&rc, RGB(150, 150, 150), RGB(50, 50, 50));
 
 			*pResult = CDRF_SKIPDEFAULT;
@@ -615,18 +615,18 @@ void CMFCApplication1Dlg::OnNMCustomdrawSliderIso(NMHDR* pNMHDR, LRESULT* pResul
 void CMFCApplication1Dlg::OnLvnItemchangedList1(NMHDR* pNMHDR, LRESULT* pResult)
 {
 	LPNMLISTVIEW pNMLV = reinterpret_cast<LPNMLISTVIEW>(pNMHDR);
-	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
+	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
 	*pResult = 0;
 }
 
 void CMFCApplication1Dlg::OnBnClickedButton1()
 {
-	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
+	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
 }
 
 void CMFCApplication1Dlg::OnBnClickedButton2()
 {
-	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
+	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
 }
 
 void CMFCApplication1Dlg::OnBnClickedBtnToggle()
@@ -640,27 +640,27 @@ void CMFCApplication1Dlg::OnBnClickedBtnToggle()
 	//static bool isVisible = true;
 	//isVisible = !isVisible;
 
-	//// Òş²Ø/ÏÔÊ¾ÎÄ¼şÁĞ±íºÍÏà¹Ø°´Å¥
+	//// éšè—/æ˜¾ç¤ºæ–‡ä»¶åˆ—è¡¨å’Œç›¸å…³æŒ‰é’®
 	//m_fileList.ShowWindow(isVisible ? SW_SHOW : SW_HIDE);
 	//m_btnOpen.ShowWindow(isVisible ? SW_SHOW : SW_HIDE);
 
-	//// µ÷ÕûVTKÊÓÍ¼´óĞ¡
+	//// è°ƒæ•´VTKè§†å›¾å¤§å°
 	//CRect rc;
 	//GetDlgItem(vtk_view)->GetWindowRect(&rc);
 	//ScreenToClient(&rc);
 
 	//if (isVisible)
 	//{
-	//	// ÏÔÊ¾ÎÄ¼şÁĞ±íÊ±£¬ËõĞ¡VTKÊÓÍ¼
+	//	// æ˜¾ç¤ºæ–‡ä»¶åˆ—è¡¨æ—¶ï¼Œç¼©å°VTKè§†å›¾
 	//	GetDlgItem(vtk_view)->MoveWindow(rc.left, rc.top, rc.Width() - 250, rc.Height());
 	//}
 	//else
 	//{
-	//	// Òş²ØÎÄ¼şÁĞ±íÊ±£¬À©´óVTKÊÓÍ¼
+	//	// éšè—æ–‡ä»¶åˆ—è¡¨æ—¶ï¼Œæ‰©å¤§VTKè§†å›¾
 	//	GetDlgItem(vtk_view)->MoveWindow(rc.left, rc.top, rc.Width() + 250, rc.Height());
 	//}
 
-	//// ÖØ»æ
+	//// é‡ç»˜
 	//GetDlgItem(vtk_view)->Invalidate();
 }
 
@@ -671,10 +671,10 @@ void CMFCApplication1Dlg::UpdateHistogram(const std::vector<int>& histogram)
 
 void CMFCApplication1Dlg::LayoutControls(int cx, int cy)
 {
-	// ¶¨Òå±ß¾à
+	// å®šä¹‰è¾¹è·
 	const int margin = 10;
 
-	// »ñÈ¡¿Ø¼şÖ¸Õë
+	// è·å–æ§ä»¶æŒ‡é’ˆ
 	CWnd* pHistogram = GetDlgItem(IDC_VTK_PREVIEW);
 	CWnd* pSlider = GetDlgItem(IDC_SLIDER_ISO);
 	CWnd* pFileList = GetDlgItem(IDC_FILE_LIST);
@@ -683,26 +683,26 @@ void CMFCApplication1Dlg::LayoutControls(int cx, int cy)
 	if (!pHistogram || !pSlider || !pFileList || !pVtkView)
 		return;
 
-	// ¼ÆËã¿Ø¼şÎ»ÖÃ
+	// è®¡ç®—æ§ä»¶ä½ç½®
 	CRect rect;
 
-	// Ö±·½Í¼¿Ø¼ş£¨¶¥²¿£©
+	// ç›´æ–¹å›¾æ§ä»¶ï¼ˆé¡¶éƒ¨ï¼‰
 	rect.SetRect(margin, margin, cx - margin, 200);
 	pHistogram->MoveWindow(rect);
 
-	// »¬¶¯Ìõ£¨Ö±·½Í¼ÏÂ·½£©
+	// æ»‘åŠ¨æ¡ï¼ˆç›´æ–¹å›¾ä¸‹æ–¹ï¼‰
 	rect.SetRect(margin, rect.bottom + margin, cx - margin, rect.bottom + margin + 30);
 	pSlider->MoveWindow(rect);
 
-	// ÎÄ¼şÁĞ±í£¨×ó²à£©
+	// æ–‡ä»¶åˆ—è¡¨ï¼ˆå·¦ä¾§ï¼‰
 	rect.SetRect(margin, rect.bottom + margin, cx / 3, cy - margin);
 	pFileList->MoveWindow(rect);
 
-	// VTKÊÓÍ¼£¨ÓÒ²à£©
+	// VTKè§†å›¾ï¼ˆå³ä¾§ï¼‰
 	rect.SetRect(cx / 3 + margin, rect.top, cx - margin, cy - margin);
 	pVtkView->MoveWindow(rect);
 
-	// Í¨ÖªVTKÊÓÍ¼´óĞ¡±ä»¯
+	// é€šçŸ¥VTKè§†å›¾å¤§å°å˜åŒ–
 	if (m_VtkView.GetSafeHwnd()) {
 		m_VtkView.OnSize(0, rect.Width(), rect.Height());
 	}
@@ -713,15 +713,15 @@ void CMFCApplication1Dlg::OnSize(UINT nType, int cx, int cy)
 	//return;
 	//CDialogEx::OnSize(nType, cx, cy);
 
-	//// ½öµ±´°¿ÚÒÑ³õÊ¼»¯ÇÒ²»ÊÇ×îĞ¡»¯×´Ì¬Ê±
+	//// ä»…å½“çª—å£å·²åˆå§‹åŒ–ä¸”ä¸æ˜¯æœ€å°åŒ–çŠ¶æ€æ—¶
 	//if (nType != SIZE_MINIMIZED && IsWindow(m_VtkView))
 	//{
-	//	// ÖØĞÂ²¼¾Ö¿Ø¼ş
+	//	// é‡æ–°å¸ƒå±€æ§ä»¶
 	//	LayoutControls(cx, cy);
 	//}
 	CDialogEx::OnSize(nType, cx, cy);
 
-	// TODO: ÔÚ´Ë´¦Ìí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂë
+	// TODO: åœ¨æ­¤å¤„æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç 
 	CWnd* pWnd;
 	int id = 0;
 	HWND  hwndChild = ::GetWindow(m_hWnd, GW_CHILD);
@@ -733,21 +733,21 @@ void CMFCApplication1Dlg::OnSize(UINT nType, int cx, int cy)
 	{
 		while (hwndChild)
 		{
-			id = ::GetDlgCtrlID(hwndChild);//»ñµÃ¿Ø¼şµÄID
-			pWnd = GetDlgItem(id); //»ñÈ¡IDÎªwocµÄ¿Õ¼äµÄ¾ä±ú			
+			id = ::GetDlgCtrlID(hwndChild);//è·å¾—æ§ä»¶çš„ID
+			pWnd = GetDlgItem(id); //è·å–IDä¸ºwocçš„ç©ºé—´çš„å¥æŸ„			
 			if (pWnd)
 			{
 				CRect rect;
-				//»ñÈ¡µ±Ç°¿Ø¼ş´óĞ¡
+				//è·å–å½“å‰æ§ä»¶å¤§å°
 				pWnd->GetWindowRect(&rect);
-				//½«¿Ø¼ş´óĞ¡×ª»»ÎªÔÚ¶Ô»°¿òÖĞµÄÇøÓò×ø±ê
+				//å°†æ§ä»¶å¤§å°è½¬æ¢ä¸ºåœ¨å¯¹è¯æ¡†ä¸­çš„åŒºåŸŸåæ ‡
 				ScreenToClient(&rect);
 				key = tar.find(id);
 				end = tar.end();
 				if (key == end)
 				{
 					vector<double> scale;
-					scale.push_back((double)rect.left / m_rect.Width());//×¢ÒâÀàĞÍ×ª»»£¬²»È»±£´æ³ÉlongĞÍ¾ÍÖ±½ÓÎª0ÁË
+					scale.push_back((double)rect.left / m_rect.Width());//æ³¨æ„ç±»å‹è½¬æ¢ï¼Œä¸ç„¶ä¿å­˜æˆlongå‹å°±ç›´æ¥ä¸º0äº†
 					scale.push_back((double)rect.right / m_rect.Width());
 					scale.push_back((double)rect.top / m_rect.Height());
 					scale.push_back((double)rect.bottom / m_rect.Height());
@@ -758,21 +758,21 @@ void CMFCApplication1Dlg::OnSize(UINT nType, int cx, int cy)
 				rect.right = tar[id][1] * cx;
 				rect.top = tar[id][2] * cy;
 				rect.bottom = tar[id][3] * cy;
-				//ÉèÖÃ¿Ø¼ş´óĞ¡
+				//è®¾ç½®æ§ä»¶å¤§å°
 				pWnd->MoveWindow(rect);
 			}
 			hwndChild = ::GetWindow(hwndChild, GW_HWNDNEXT);
 		}
-		//½«±ä»¯ºóµÄ¶Ô»°¿ò´óĞ¡ÉèÎª¾É´óĞ¡
+		//å°†å˜åŒ–åçš„å¯¹è¯æ¡†å¤§å°è®¾ä¸ºæ—§å¤§å°
 		GetClientRect(&m_rect);
 	}
 }
 
 void CMFCApplication1Dlg::OnGetMinMaxInfo(MINMAXINFO* lpMMI)
 {
-	// ÉèÖÃ×îĞ¡´°¿Ú´óĞ¡
-	lpMMI->ptMinTrackSize.x = 800;  // ×îĞ¡¿í¶È
-	lpMMI->ptMinTrackSize.y = 600;  // ×îĞ¡¸ß¶È
+	// è®¾ç½®æœ€å°çª—å£å¤§å°
+	lpMMI->ptMinTrackSize.x = 800;  // æœ€å°å®½åº¦
+	lpMMI->ptMinTrackSize.y = 600;  // æœ€å°é«˜åº¦
 
 	CDialogEx::OnGetMinMaxInfo(lpMMI);
 }
@@ -781,35 +781,35 @@ HBRUSH CMFCApplication1Dlg::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)
 {
 	HBRUSH hbr = CDialogEx::OnCtlColor(pDC, pWnd, nCtlColor);
 
-	// ÉèÖÃ¶Ô»°¿ò±³¾°ÎªºÚÉ«
+	// è®¾ç½®å¯¹è¯æ¡†èƒŒæ™¯ä¸ºé»‘è‰²
 	if (nCtlColor == CTLCOLOR_DLG)
 	{
 		return m_backBrush;
 	}
 
-	// ÉèÖÃ¾²Ì¬ÎÄ±¾Îª°×É«
+	// è®¾ç½®é™æ€æ–‡æœ¬ä¸ºç™½è‰²
 	if (nCtlColor == CTLCOLOR_STATIC)
 	{
-		pDC->SetTextColor(RGB(255, 255, 255));  // °×É«ÎÄ±¾
-		pDC->SetBkMode(TRANSPARENT);             // Í¸Ã÷±³¾°
+		pDC->SetTextColor(RGB(255, 255, 255));  // ç™½è‰²æ–‡æœ¬
+		pDC->SetBkMode(TRANSPARENT);             // é€æ˜èƒŒæ™¯
 		return m_backBrush;
 	}
 
-	// ÉèÖÃ°´Å¥ÑùÊ½
+	// è®¾ç½®æŒ‰é’®æ ·å¼
 	if (nCtlColor == CTLCOLOR_BTN)
 	{
-		pDC->SetTextColor(RGB(255, 255, 255));  // °×É«ÎÄ±¾
-		pDC->SetBkColor(RGB(45, 45, 45));       // Éî»ÒÉ«±³¾°
+		pDC->SetTextColor(RGB(255, 255, 255));  // ç™½è‰²æ–‡æœ¬
+		pDC->SetBkColor(RGB(45, 45, 45));       // æ·±ç°è‰²èƒŒæ™¯
 		return (HBRUSH)GetStockObject(BLACK_BRUSH);
 	}
 
-	// ÉèÖÃÁĞ±í¿Ø¼şÑùÊ½
+	// è®¾ç½®åˆ—è¡¨æ§ä»¶æ ·å¼
 	if (pWnd->GetDlgCtrlID() == IDC_FILE_LIST)
 	{
-		pDC->SetTextColor(RGB(255, 255, 255));  // °×É«ÎÄ±¾
-		pDC->SetBkColor(RGB(30, 30, 30));       // Éî»Ò±³¾°
+		pDC->SetTextColor(RGB(255, 255, 255));  // ç™½è‰²æ–‡æœ¬
+		pDC->SetBkColor(RGB(30, 30, 30));       // æ·±ç°èƒŒæ™¯
 
-		// ×Ô¶¨ÒåÁĞ±í¿Ø¼ş±³¾°
+		// è‡ªå®šä¹‰åˆ—è¡¨æ§ä»¶èƒŒæ™¯
 		static CBrush listBrush(RGB(30, 30, 30));
 		return listBrush;
 	}
@@ -823,19 +823,19 @@ void CColorButton::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 	CRect rect = lpDrawItemStruct->rcItem;
 	UINT state = lpDrawItemStruct->itemState;
 
-	// »æÖÆ°´Å¥±³¾°
+	// ç»˜åˆ¶æŒ‰é’®èƒŒæ™¯
 	CBrush brush(m_faceColor);
 	pDC->FillRect(&rect, &brush);
 
-	// »æÖÆ±ß¿ò
+	// ç»˜åˆ¶è¾¹æ¡†
 	if (state & ODS_SELECTED)
 	{
-		// °´ÏÂ×´Ì¬
+		// æŒ‰ä¸‹çŠ¶æ€
 		pDC->Draw3dRect(rect, RGB(50, 50, 50), RGB(150, 150, 150));
 	}
 	else if (state & ODS_FOCUS)
 	{
-		// ½¹µã×´Ì¬
+		// ç„¦ç‚¹çŠ¶æ€
 		CPen pen(PS_SOLID, 2, RGB(100, 180, 255));
 		CPen* pOldPen = pDC->SelectObject(&pen);
 		pDC->Rectangle(rect);
@@ -843,11 +843,11 @@ void CColorButton::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 	}
 	else
 	{
-		// Õı³£×´Ì¬
+		// æ­£å¸¸çŠ¶æ€
 		pDC->Draw3dRect(rect, RGB(150, 150, 150), RGB(50, 50, 50));
 	}
 
-	// »æÖÆÎÄ±¾
+	// ç»˜åˆ¶æ–‡æœ¬
 	CString strText;
 	GetWindowText(strText);
 

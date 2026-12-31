@@ -1,16 +1,16 @@
 #pragma once
 #include "afxdialogex.h"
 
-// CFileParamsDialog ¶Ô»°¿ò
+// CFileParamsDialog å¯¹è¯æ¡†
 class CFileParamsDialog : public CDialogEx
 {
     DECLARE_DYNAMIC(CFileParamsDialog)
 
 public:
-    CFileParamsDialog(CWnd* pParent = nullptr);   // ±ê×¼¹¹Ôìº¯Êı
+    CFileParamsDialog(CWnd* pParent = nullptr);   // æ ‡å‡†æ„é€ å‡½æ•°
     virtual ~CFileParamsDialog();
 
-    // ¶Ô»°¿òÊı¾İ
+    // å¯¹è¯æ¡†æ•°æ®
 #ifdef AFX_DESIGN_TIME
     enum { IDD = IDD_FILE_PARAMS_DIALOG };
 #endif
@@ -22,7 +22,7 @@ public:
     CString m_filePath;
 
 protected:
-    virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Ö§³Ö
+    virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV æ”¯æŒ
 
     DECLARE_MESSAGE_MAP()
 public:

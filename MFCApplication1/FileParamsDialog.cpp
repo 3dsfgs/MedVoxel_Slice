@@ -3,7 +3,7 @@
 #include "afxdialogex.h"
 #include "resource.h"
 
-// CFileParamsDialog ¶Ô»°¿ò
+// CFileParamsDialog å¯¹è¯æ¡†
 IMPLEMENT_DYNAMIC(CFileParamsDialog, CDialogEx)
 
 CFileParamsDialog::CFileParamsDialog(CWnd* pParent /*=nullptr*/)
@@ -43,14 +43,14 @@ BOOL CFileParamsDialog::OnInitDialog()
 {
     CDialogEx::OnInitDialog();
 
-    // ³õÊ¼»¯Êı¾İÀàĞÍ×éºÏ¿ò
+    // åˆå§‹åŒ–æ•°æ®ç±»å‹ç»„åˆæ¡†
     m_cbDataType.AddString(_T("uint8"));
     m_cbDataType.AddString(_T("uint16"));
     m_cbDataType.AddString(_T("uint32"));
     m_cbDataType.AddString(_T("float"));
-    m_cbDataType.SetCurSel(0); // Ä¬ÈÏÑ¡Ôñuint8
+    m_cbDataType.SetCurSel(0); // é»˜è®¤é€‰æ‹©uint8
 
-    // ÉèÖÃÄ¬ÈÏÖµ
+    // è®¾ç½®é»˜è®¤å€¼
     m_editFilePath.SetWindowText(m_filePath);
     SetDlgItemInt(IDC_EDIT_DIMX, m_dimX);
     SetDlgItemInt(IDC_EDIT_DIMY, m_dimY);
@@ -70,22 +70,22 @@ void CFileParamsDialog::OnBnClickedBtnBrowse()
         m_filePath = dlg.GetPathName();
         m_editFilePath.SetWindowText(m_filePath);
 
-        // ²½Öè1£º²éÕÒ¹Ø¼ü·Ö¸ô·ûÎ»ÖÃ
+        // æ­¥éª¤1ï¼šæŸ¥æ‰¾å…³é”®åˆ†éš”ç¬¦ä½ç½®
         int lastUnderscore = m_filePath.ReverseFind('_');
         int dotPos = m_filePath.ReverseFind('.');
 
-        // ²½Öè2£ºÌáÈ¡Êı¾İÀàĞÍºÍ³ß´ç×Ö·û´®
+        // æ­¥éª¤2ï¼šæå–æ•°æ®ç±»å‹å’Œå°ºå¯¸å­—ç¬¦ä¸²
         CString dataTypeStr, dimStr;
         if (lastUnderscore != -1 && dotPos != -1 && dotPos > lastUnderscore) {
-            // ÌáÈ¡Êı¾İÀàĞÍ²¿·Ö (ÀıÈç "ushort")
+            // æå–æ•°æ®ç±»å‹éƒ¨åˆ† (ä¾‹å¦‚ "ushort")
             int typeStart = m_filePath.Find('_') + 1;
             dataTypeStr = m_filePath.Mid(typeStart, lastUnderscore - typeStart);
 
-            // ÌáÈ¡³ß´ç²¿·Ö (ÀıÈç "512x256x128")
+            // æå–å°ºå¯¸éƒ¨åˆ† (ä¾‹å¦‚ "512x256x128")
             dimStr = m_filePath.Mid(lastUnderscore + 1, dotPos - lastUnderscore - 1);
         }
 
-        // ²½Öè3£º½âÎöÈıÎ¬³ß´ç
+        // æ­¥éª¤3ï¼šè§£æä¸‰ç»´å°ºå¯¸
         int dimX = 0, dimY = 0, dimZ = 0;
         int firstX = dimStr.Find('x');
         int lastX = dimStr.ReverseFind('x');
@@ -95,7 +95,7 @@ void CFileParamsDialog::OnBnClickedBtnBrowse()
             m_dimX = _ttoi(dimStr.Mid(0, firstX));
             m_dimY = _ttoi(dimStr.Mid(firstX + 1, lastX - firstX - 1));
             m_dimZ = _ttoi(dimStr.Mid(lastX + 1));
-            //    // ¸üĞÂ±à¼­¿ò
+            //    // æ›´æ–°ç¼–è¾‘æ¡†
             SetDlgItemInt(IDC_EDIT_DIMX, m_dimX);
             SetDlgItemInt(IDC_EDIT_DIMY, m_dimY);
             SetDlgItemInt(IDC_EDIT_DIMZ, m_dimZ);

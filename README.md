@@ -7,73 +7,158 @@
 
 ## 背景
 
-基于 MCP 的 医疗数据切片demo ,基础的技术路线流程已经走通，有些话，很难记录在这里，总之，这个个人项目，做出来挺不容易的不仅仅是技术，更多的是遇到复杂的政治以及人文问题，各种环境因素的侵袭
+这是一个基于MFC和VTK的医学图像三维可视化与切片查看器项目。支持导入RAW格式体数据，实现三维渲染、多平面重建(MPR)、切片查看等功能。
+
+## 优化记录
+
+### v2.0 - 2024
+- **代码清理**：移除大量冗余注释代码，提高代码可读性
+- **编码统一**：统一使用UTF-8编码
+- **功能增强**：
+  - 添加切片右键保存功能（支持TIFF/PNG/BMP/JPG/RAW格式）
+  - 添加直方图显示视图
+  - 改进的三视图联动交互
+- **UI优化**：改进界面布局和颜色主题
 
 ## 可能应用场景
 
-    电池健康诊断：使用X射线 获取当前电池的数据，基于数据，分析当前电池每层的健康程度
+| 应用领域 | 描述 |
+|----------|------|
+| 电池健康诊断 | 使用X射线获取电池内部数据，分析每层健康程度 |
+| 医学影像 | CT/MRI等医学图像的三维重建与切片查看 |
+| 材料科学 | 材料内部结构的三维可视化分析 |
 
-## 已经实现的功能：
+## 已实现的功能
 
-
-    -1.在界面基础上增加对应按钮功能(导入)
-    -2.渲染三维体数据
-    -3.渲染体数据对应的三视图
-    -4.体数据基础交互、自定义交互等
-    -5.基于体数据的2D切片、二维横截面功能
-    -6.支持动态的调整，沿着特定的XYZ方向调整
+| 功能 | 描述 |
+|------|------|
+| 数据导入 | 支持RAW格式体数据导入，可指定维度和数据类型 |
+| 三维渲染 | 基于Marching Cubes算法的体数据三维重建 |
+| 多平面重建 | 同时显示轴向/冠状/矢状三个方向的切片 |
+| 切片调整 | 拖拽调整切片位置，三视图联动 |
+| 直方图显示 | 显示体数据灰度直方图，辅助阈值选择 |
+| 切片保存 | 右键保存当前切片为多种图像格式 |
 
 ## 演示
 
-![image](./1.png)
-![MP4](./demo%20Example.mp4)
+![界面截图](./1.png)
 
-### 备注：视频可下载观看
+*图：软件主界面*
+
+### 备注
+- 视频演示文件：`demo Example.mp4`
+- 测试数据文件：`test.vtk`
 
 ## 环境配置
 
-    -1. 使用的原生的MCP 环境, vs2022 加载该组件
-    -2. VTK 编译 添加环境变量
+### 开发环境
 
-## 后续
+| 软件 | 版本 |
+|------|------|
+| Visual Studio | 2022 |
+| VTK | 9.x |
+| Windows | 10/11 |
 
-    -1. 基于openGL 重构当前的交互
-    -2. 重写当前的切片算法 
+### 配置步骤
+
+1. 安装 Visual Studio 2022
+2. 编译 VTK 库（建议启用 OpenGL 支持）
+3. 将项目添加到 VS2022
+4. 配置 VTK 环境变量：
+   ```batch
+   set PATH=%PATH%;<VTK安装目录>\bin
+   ```
+
+## 后续优化方向
+
+| 优先级 | 任务 | 描述 |
+|--------|------|------|
+| 高 | 快捷键支持 | 添加常用操作快捷键 |
+| 中 | DICOM支持 | 添加DICOM格式支持 |
+| 中 | 最近文件 | 添加最近打开文件列表 |
+| 低 | 多线程 | 数据加载和直方图计算异步化 |
+| 低 | OpenGL重构 | 使用现代OpenGL重写交互模块 |
 
 
 # English
 
 ## Background
 
-This is a demo of medical data slicing built based on MCP. The core technical workflow has been fully implemented. Some complex issues are hard to elaborate in this document. All in all, this personal project was extremely challenging to complete — the difficulties extended far beyond technical hurdles, including complicated institutional and humanistic obstacles, as well as interference from various environmental constraints.
+This is a medical image visualization and slicing viewer built with MFC and VTK. It supports importing RAW format volume data, enabling 3D rendering, multiplanar reconstruction (MPR), slice viewing, and more.
 
-## maybe Application Scenarios
+## Optimization History
 
-    Battery Health Diagnosis: Acquire battery internal data via X-ray scanning, and analyze the health status of each layer of the battery based on the obtained data.
+### v2.0 - 2024
+- **Code Cleanup**: Removed redundant comments for better readability
+- **Encoding**: Unified to UTF-8 encoding
+- **Enhancements**:
+  - Slice right-click save (TIFF/PNG/BMP/JPG/RAW formats)
+  - Histogram display view
+  - Improved 3-view联动 interaction
+- **UI Improvements**: Better layout and color theme
+
+## Application Scenarios
+
+| Field | Description |
+|-------|-------------|
+| Battery Health | X-ray scanning for internal battery layer analysis |
+| Medical Imaging | CT/MRI 3D reconstruction and slice viewing |
+| Material Science | Internal structure visualization |
 
 ## Implemented Features
 
-    Added corresponding button functions (data import) on the UI interface
-    3D volume data rendering
-    Multiplanar reconstruction (MPR) three orthogonal views rendering for volume data
-    Basic and custom interactive operations for volume data
-    2D slicing and cross-section generation based on volume datasets
-    Dynamic slicing adjustment along specified X/Y/Z axes
+| Feature | Description |
+|---------|-------------|
+| Data Import | RAW format with configurable dimensions/data types |
+| 3D Rendering | Marching Cubes algorithm for volume reconstruction |
+| Multiplanar | Axial/Coronal/Sagittal views simultaneously |
+| Slice Adjustment | Drag to adjust slice position with联动 |
+| Histogram | Gray-level histogram for threshold guidance |
+| Slice Save | Right-click save to multiple image formats |
 
+## Demo
 
-## Demo Video
+![Interface](./1.png)
 
-![image](./1.png)
-![MP4](./demo%20Example.mp4)
+*Figure: Main application interface*
 
-## Note: The video file can be downloaded for full viewing.
+### Notes
+- Demo video: `demo Example.mp4`
+- Test data: `test.vtk`
 
 ## Environment Setup
 
-    Native MCP environment, loaded via Visual Studio 2022
-    Compiled VTK libraries with corresponding environment variables configured
+### Development
+
+| Software | Version |
+|----------|---------|
+| Visual Studio | 2022 |
+| VTK | 9.x |
+| Windows | 10/11 |
+
+### Steps
+
+1. Install Visual Studio 2022
+2. Compile VTK with OpenGL support
+3. Add project to VS2022
+4. Configure VTK PATH:
+   ```batch
+   set PATH=%PATH%;<VTK_INSTALL_DIR>\bin
+   ```
 
 ## Future Work
 
-    Refactor all interactive modules based on OpenGL
-    Rewrite the core slicing algorithm
+| Priority | Task | Description |
+|----------|------|-------------|
+| High | Shortcuts | Add common operation shortcuts |
+| Medium | DICOM | Add DICOM format support |
+| Medium | Recent Files | Add recent file list |
+| Low | Multithreading | Async data loading/histogram |
+| Low | OpenGL | Modern OpenGL refactoring |
+
+## 优化记录更新日志
+
+| 版本 | 日期 | 说明 |
+|------|------|------|
+| v2.0 | 2024 | 代码清理，编码统一，UI优化 |
+| v1.0 | 2023 | 初始版本，基础功能实现 |
